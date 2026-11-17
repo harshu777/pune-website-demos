@@ -43,6 +43,10 @@
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -1618,7 +1622,10 @@
       msg += `\nPlease let me know your availability!`;
 
       const waUrl = `https://wa.me/918055444460?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
+      const win = window.open(waUrl, '_blank');
+      if (!win) {
+        window.location.href = waUrl;
+      }
     }
   </script>
 </body>
