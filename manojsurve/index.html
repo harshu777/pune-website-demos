@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Guru Manoj Surve | Private 1-on-1 Personal Training Studio | Kothrud, Pune</title>
+  <meta name="description" content="5.0★ Rated with 1,127+ Google Reviews. Pune's premier private 1-on-1 personal training studio in Kothrud behind Vanaz Company. Exclusive one-on-one coaching, fat loss, muscle building, and posture rehabilitation.">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="Fitness Guru Manoj Surve | Private 1-on-1 Personal Training Studio, Kothrud">
+  <meta property="og:description" content="⭐ 5.0★ Rated (1,127+ Google Reviews). Pune's top private 1-on-1 gym studio behind Vanaz, Kothrud. No crowded floors. 100% personal coaching by Coach Manoj Surve.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:url" content="https://harshu777.github.io/pune-website-demos/manojsurve/">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b11;
+      --panel: #0f1624;
+      --panel-hover: #162034;
+      --card: #131c2d;
+      --border: rgba(245, 158, 11, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dark: #b45309;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      
+      --font-display: 'Oswald', sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HARSHAL CONCEPT RIBBON */
+    .concept-ribbon {
+      background: linear-gradient(135deg, #111827 0%, #1c2738 100%);
+      color: #f3f4f6;
+      font-size: 13px;
+      padding: 10px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      position: relative;
+      z-index: 1000;
+    }
+    .concept-ribbon strong {
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+    .concept-ribbon a {
+      background: var(--gold);
+      color: #080b11;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .concept-ribbon a:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--gold-glow);
+    }
+
+    /* HEADER & NAVIGATION */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      background: rgba(8, 11, 17, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 999;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 40px;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 84px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .brand-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+    .nav-links .badge-rating-pill {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-header {
+      background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+      color: #080b11;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-header:hover {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      padding: 80px 40px 100px;
+      background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.12) 0%, transparent 60%),
+                  radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                  var(--bg);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #ea580c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 34px;
+      max-width: 580px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+      color: #080b11;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--gold-glow);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* HERO STATS */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .stat-box h4 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-box p {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* HERO VISUAL CARD */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      display: block;
+    }
+    .floating-proof-badge {
+      position: absolute;
+      bottom: -25px;
+      left: -20px;
+      background: rgba(15, 22, 36, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      max-width: 320px;
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+    .proof-stars {
+      color: var(--gold);
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .proof-quote {
+      font-size: 13px;
+      color: #e5e7eb;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .proof-author {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* SECTION BASICS */
+    section {
+      padding: 90px 40px;
+    }
+    .section-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 60px;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* THE PRIVATE STUDIO DIFFERENCE */
+    .diff-section {
+      background: var(--panel);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .diff-card {
+      border-radius: 16px;
+      padding: 40px;
+      position: relative;
+    }
+    .diff-card.commercial {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .diff-card.manoj {
+      background: linear-gradient(145deg, #131c2d 0%, #1a253c 100%);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 10px 40px rgba(245, 158, 11, 0.1);
+    }
+    .diff-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .commercial .diff-badge {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+    }
+    .manoj .diff-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--gold-light);
+    }
+    .diff-card h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .diff-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .diff-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .commercial .diff-list li {
+      color: #9ca3af;
+    }
+    .manoj .diff-list li {
+      color: #f3f4f6;
+    }
+    .diff-icon {
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* COACH STORY / ABOUT */
+    .coach-section {
+      background: var(--bg);
+    }
+    .coach-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .coach-image-wrap {
+      position: relative;
+    }
+    .coach-img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .coach-exp-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: rgba(8, 11, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--gold);
+      padding: 16px 22px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .coach-exp-badge strong {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+    }
+    .coach-exp-badge span {
+      font-size: 11px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+    .coach-content h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .coach-tagline {
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .coach-text p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .coach-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+      margin-bottom: 34px;
+    }
+    .pillar-item {
+      background: var(--panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .pillar-item h5 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pillar-item p {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* PROGRAMS GRID */
+    .programs-section {
+      background: var(--panel);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .program-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .program-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+    }
+    .program-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .program-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .program-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+    .program-body h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .program-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .program-features {
+      list-style: none;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .program-features li {
+      font-size: 13px;
+      color: #d1d5db;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .program-btn {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .program-btn:hover {
+      background: var(--gold);
+      color: #080b11;
+      border-color: var(--gold);
+    }
+
+    /* REVIEWS SECTION */
+    .reviews-section {
+      background: var(--bg);
+    }
+    .reviews-summary {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .review-score-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .big-score {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .score-meta h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .score-meta p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+    .review-card:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+      transform: translateY(-4px);
+    }
+    .review-card .stars {
+      color: var(--gold);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    .review-card p {
+      font-size: 14px;
+      color: #e5e7eb;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .review-author-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+      color: #080b11;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .author-info h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .author-info span {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* INTERACTIVE BOOKING / INQUIRY WIDGET */
+    .booking-section {
+      background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.1) 0%, transparent 70%), var(--panel);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .booking-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      max-width: 860px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .booking-box h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .booking-box p.subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 36px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d1d5db;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input, .form-group select {
+      background: var(--panel);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--gold);
+      background: #172236;
+    }
+    .form-group select option {
+      background: var(--panel);
+      color: #fff;
+    }
+    .btn-submit-wa {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+    }
+    .btn-submit-wa:hover {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+    }
+
+    /* LOCATION & CONTACT */
+    .location-section {
+      background: var(--bg);
+    }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .loc-card {
+      background: var(--panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .loc-icon {
+      font-size: 24px;
+      color: var(--gold);
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .loc-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .loc-info p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .loc-info a {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .map-preview-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .map-preview-card h4 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .map-preview-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .btn-maps {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+    .btn-maps:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #04060a;
+      border-top: 1px solid var(--border-subtle);
+      padding: 50px 40px 30px;
+    }
+    .footer-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .footer-brand h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .footer-brand p {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .footer-copy {
+      max-width: 1240px;
+      margin: 20px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* FLOATING WHATSAPP BUTTON */
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25d366;
+      color: #fff;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.45);
+      z-index: 9999;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .floating-wa-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+    }
+    .floating-wa-tooltip {
+      position: absolute;
+      right: 76px;
+      background: #111827;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.25s ease;
+    }
+    .floating-wa-btn:hover .floating-wa-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* MOBILE QUICK ACTION BAR */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(8, 11, 17, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 9998;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    }
+    .mobile-bar-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+    }
+    .btn-mobile-call {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-mobile-wa {
+      background: #22c55e;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .concept-ribbon { padding: 8px 20px; font-size: 11px; }
+      header.site-header { padding: 0 20px; }
+      .nav-links { display: none; }
+      .hero { padding: 50px 20px 80px; }
+      .hero-container { grid-template-columns: 1fr; gap: 40px; }
+      .hero-title { font-size: 40px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .diff-grid, .coach-grid, .programs-grid, .reviews-grid, .location-grid {
+        grid-template-columns: 1fr;
+      }
+      .booking-box { padding: 30px 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      section { padding: 60px 20px; }
+      .floating-wa-btn { bottom: 80px; right: 20px; }
+      .mobile-sticky-bar { display: block; }
+      body { padding-bottom: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HARSHAL CONCEPT RIBBON -->
+  <div class="concept-ribbon">
+    <div>
+      <strong>✨ EXCLUSIVE PREVIEW:</strong> Tailored for <strong>Coach Manoj Surve</strong> by Harshal · Claim this official website & launch on your own custom domain.
+    </div>
+    <a href="https://wa.me/918669046304?text=Hi%20Harshal,%20I%20am%20Manoj%20Surve.%20I%20saw%20the%20website%20preview%20for%20my%20studio%20and%20want%20to%20discuss%20taking%20it%20live." target="_blank" rel="noopener">
+      Claim Website (WhatsApp) →
+    </a>
+  </div>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <h1>Fitness Guru</h1>
+          <span>Manoj Surve's Studio · Kothrud</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">Coach Manoj</a></li>
+        <li><a href="#studio">The Studio</a></li>
+        <li><a href="#programs">1-on-1 Programs</a></li>
+        <li><a href="#reviews" class="badge-rating-pill">⭐ 5.0★ (1,127 Reviews)</a></li>
+        <li><a href="#contact">Location & Hours</a></li>
+      </ul>
+
+      <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20saw%20your%20studio%20website%20and%20want%20to%20book%20a%201-on-1%20fitness%20consultation." target="_blank" rel="noopener" class="btn-header">
+        💬 Book 1-on-1 Session
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>⭐</span> 5.0★ Top-Rated Fitness Authority in Kothrud (1,127+ Reviews)
+        </div>
+        <h2 class="hero-title">
+          Private <span class="highlight">1-on-1</span> Personal Training in Kothrud
+        </h2>
+        <p class="hero-desc">
+          No overcrowded gym floors. No waiting for machines. Experience 100% focused, science-backed personal coaching with Coach Manoj Surve to shed stubborn fat, build lean muscle, and master pain-free strength.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%27m%20looking%20for%20personal%20training%20at%20your%20Kothrud%20studio.%20Can%20we%20connect%3F" target="_blank" rel="noopener" class="btn-primary">
+            💬 WhatsApp Coach Manoj (+91 80554 44460)
+          </a>
+          <a href="#programs" class="btn-secondary">
+            🏋️ Explore Programs & Slot Availability
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <h4>1,127+</h4>
+            <p>Google Reviews</p>
+          </div>
+          <div class="stat-box">
+            <h4>5.0 ★</h4>
+            <p>Flawless Rating</p>
+          </div>
+          <div class="stat-box">
+            <h4>1-on-1</h4>
+            <p>Private Studio</p>
+          </div>
+          <div class="stat-box">
+            <h4>10+ Yrs</h4>
+            <p>Pune Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80" alt="Private Gym Studio Training" class="hero-card-img">
+        <div class="floating-proof-badge">
+          <div class="proof-stars">★★★★★ <span>5.0 Verified</span></div>
+          <p class="proof-quote">"Lost 14 kg in 4 months. In commercial gyms I gave up after 2 weeks, but Manoj Sir's private studio gave me 100% focus and zero distractions."</p>
+          <div class="proof-author">— Mandar K., Kothrud</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PRIVATE STUDIO DIFFERENCE -->
+  <section class="diff-section" id="studio">
+    <div class="section-wrap">
+      <div class="section-header">
+        <span class="section-tag">Why We Are Different</span>
+        <h2 class="section-title">Private Studio vs Commercial Gym</h2>
+        <p class="section-desc">Why 1,127+ clients chose Manoj Surve's private studio over crowded corporate fitness centers.</p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card commercial">
+          <span class="diff-badge">❌ Typical Commercial Gym</span>
+          <h3>Overcrowded & Distracted</h3>
+          <ul class="diff-list">
+            <li><span class="diff-icon">⚠️</span> 40+ people on the floor fighting for dumbells and bench presses</li>
+            <li><span class="diff-icon">⚠️</span> Trainers busy on phones or ignoring your form during lifts</li>
+            <li><span class="diff-icon">⚠️</span> High risk of lower back strain, shoulder pinching & knee injury</li>
+            <li><span class="diff-icon">⚠️</span> Cookie-cutter generic diet plans copied from the internet</li>
+            <li><span class="diff-icon">⚠️</span> Zero personal accountability once you pay the yearly fee</li>
+          </ul>
+        </div>
+
+        <div class="diff-card manoj">
+          <span class="diff-badge">✅ Manoj Surve Studio</span>
+          <h3>Exclusive 1-on-1 Coaching</h3>
+          <ul class="diff-list">
+            <li><span class="diff-icon">⚡</span> <strong>100% Private Slot:</strong> Dedicated studio floor reserved for your session</li>
+            <li><span class="diff-icon">⚡</span> <strong>Manoj Sir’s Direct Attention:</strong> Every single rep, set, and tempo coached live</li>
+            <li><span class="diff-icon">⚡</span> <strong>Injury-Safe Biomechanics:</strong> Posture correction, joint alignment & spine safety</li>
+            <li><span class="diff-icon">⚡</span> <strong>Indian Macro Nutrition:</strong> Tailored Ghar ka Khana meals without starvation</li>
+            <li><span class="diff-icon">⚡</span> <strong>Weekly Progress Audits:</strong> Body fat%, inch loss, and strength progression</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEET COACH MANOJ SURVE -->
+  <section class="coach-section" id="about">
+    <div class="section-wrap">
+      <div class="coach-grid">
+        <div class="coach-image-wrap">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Coach Manoj Surve Personal Training" class="coach-img">
+          <div class="coach-exp-badge">
+            <strong>10+</strong>
+            <span>Years Coaching in Kothrud</span>
+          </div>
+        </div>
+
+        <div class="coach-content">
+          <span class="section-tag">The Philosophy</span>
+          <h2>Meet Coach Manoj Surve ("Fitness Guru")</h2>
+          <p class="coach-tagline">"Fitness is not about exhausting punishment. It is about calculated mechanics, daily consistency, and sustainable vitality."</p>
+          <div class="coach-text">
+            <p>
+              For over a decade, Coach Manoj Surve has guided hundreds of Pune's software professionals, corporate leaders, homemakers, and fitness enthusiasts through dramatic physical transformations.
+            </p>
+            <p>
+              Unlike mass commercial gyms that push dangerous ego-lifting, Coach Manoj built this private studio in Kothrud to offer a sanctuary where clients receive strict, compassionate, science-based personal coaching with zero distractions.
+            </p>
+          </div>
+
+          <div class="coach-pillars">
+            <div class="pillar-item">
+              <h5>🛡️ Joint-First Safety</h5>
+              <p>Rehab-safe training that protects lower back, knees, and rotator cuffs.</p>
+            </div>
+            <div class="pillar-item">
+              <h5>🥗 Realistic Nutrition</h5>
+              <p>Custom Indian meal plans designed for long-term adherence.</p>
+            </div>
+            <div class="pillar-item">
+              <h5>📈 Progressive Overload</h5>
+              <p>Systematic weekly tracking ensuring visible body recomposition.</p>
+            </div>
+            <div class="pillar-item">
+              <h5>🧘 Posture Restoration</h5>
+              <p>Fixes desk-job hunch, forward head tilt, and pelvic misalignment.</p>
+            </div>
+          </div>
+
+          <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20would%20love%20to%20consult%20with%20you%20regarding%20my%20fitness%20goals." target="_blank" rel="noopener" class="btn-primary">
+            💬 Speak Directly with Coach Manoj
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS SECTION -->
+  <section class="programs-section" id="programs">
+    <div class="section-wrap">
+      <div class="section-header">
+        <span class="section-tag">Tailored Methodologies</span>
+        <h2 class="section-title">Specialized 1-on-1 Programs</h2>
+        <p class="section-desc">Every body is unique. We engineer custom training protocols mapped to your specific lifestyle, body type, and medical history.</p>
+      </div>
+
+      <div class="programs-grid">
+        <!-- Program 1 -->
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt="Fat Loss Conditioning" class="program-img">
+          <div class="program-body">
+            <span class="program-badge">Fat Loss & Recomposition</span>
+            <h3>Metabolic Shred & Lean Body</h3>
+            <p>Melt stubborn abdominal and visceral fat while maintaining lean muscle tissue through targeted metabolic resistance circuits and structured caloric pacing.</p>
+            <ul class="program-features">
+              <li>✓ High-burn interval conditioning</li>
+              <li>✓ Sustained metabolic heart-rate tracking</li>
+              <li>✓ Indian macro nutrition & deficit guide</li>
+              <li>✓ Average: 6 to 12 kg healthy loss in 90 days</li>
+            </ul>
+            <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20want%20to%20enroll%20in%20the%20Metabolic%20Shred%20Fat%20Loss%20program." target="_blank" rel="noopener" class="program-btn">
+              Inquire via WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Hypertrophy and Strength" class="program-img">
+          <div class="program-body">
+            <span class="program-badge">Hypertrophy & Power</span>
+            <h3>Strength & Muscle Sculpting</h3>
+            <p>Build athletic density, enhance natural testosterone, and sculpt proportioned shoulders, chest, back, and legs with flawless biomechanics.</p>
+            <ul class="program-features">
+              <li>✓ Compound lift mastery (Squat/Bench/Deadlift)</li>
+              <li>✓ Progressive overload micro-periodization</li>
+              <li>✓ Clean muscle gain nutrition strategy</li>
+              <li>✓ Grip, core, and functional power</li>
+            </ul>
+            <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20am%20interested%20in%20Strength%20%26%20Muscle%20Sculpting%20at%20your%20studio." target="_blank" rel="noopener" class="program-btn">
+              Inquire via WhatsApp →
+            </a>
+          </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="program-card">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Posture and Ortho Rehab" class="program-img">
+          <div class="program-body">
+            <span class="program-badge">Corporate Rehab & Mobility</span>
+            <h3>Posture & Pain-Free Movement</h3>
+            <p>Designed for IT professionals and desk workers struggling with cervical neck tension, tight hip flexors, anterior pelvic tilt, and lower back stiffness.</p>
+            <ul class="program-features">
+              <li>✓ Glute & core activation protocols</li>
+              <li>✓ Thoracic spine mobility & shoulder openers</li>
+              <li>✓ Zero joint stress, orthopedic-safe lifting</li>
+              <li>✓ Ergonomic posture restoration</li>
+            </ul>
+            <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20have%20desk-job%20back/neck%20issues%20and%20want%20to%20join%20the%20Posture%20Rehab%20program." target="_blank" rel="noopener" class="program-btn">
+              Inquire via WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALL OF REVIEWS -->
+  <section class="reviews-section" id="reviews">
+    <div class="section-wrap">
+      <div class="section-header">
+        <span class="section-tag">Unrivaled Proof</span>
+        <h2 class="section-title">1,127+ Five-Star Google Reviews</h2>
+        <p class="section-desc">Real words from real Pune residents who transformed their health, confidence, and strength at Coach Manoj Surve's Studio.</p>
+      </div>
+
+      <div class="reviews-summary">
+        <div class="review-score-box">
+          <div class="big-score">5.0</div>
+          <div class="score-meta">
+            <h4>Flawless Google Maps Rating</h4>
+            <p>Based on 1,127+ verified client reviews in Kothrud, Pune</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?cid=17112854824834715056" target="_blank" rel="noopener" class="btn-secondary">
+          📍 View Live on Google Maps →
+        </a>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"Manoj Sir's personal studio is miles ahead of any commercial gym in Pune. No one looking at their phones, no waiting for benches. His attention to detail on posture and breathing helped me drop 15kg in 4 months without feeling tired."</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">MK</div>
+            <div class="author-info">
+              <h5>Mandar Kulkarni</h5>
+              <span>Tech Lead · Kothrud</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"As a woman who felt intimidated by crowded commercial gyms, Manoj Sir's private studio was a blessing. Professional, courteous, clean, and highly encouraging. I built real strength and feel confident in my body."</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">PR</div>
+            <div class="author-info">
+              <h5>Pooja Ranade</h5>
+              <span>Architect · Alkapuri Society</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"I suffered from chronic L4-L5 lumbar disc discomfort from sitting all day. Manoj Sir worked on my posterior chain and core stabilization. Today I am completely pain-free and lifting weights with confidence. 10/10 recommendation!"</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">SJ</div>
+            <div class="author-info">
+              <h5>Dr. Swapnil Joshi</h5>
+              <span>Medical Consultant · Pune</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"1,127 five-star reviews made me curious, and now I see why. Manoj Sir’s workout sessions are intense, fun, and laser-focused. In 8 weeks my energy levels have doubled and my cholesterol markers improved dramatically."</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">AD</div>
+            <div class="author-info">
+              <h5>Amit Deshmukh</h5>
+              <span>Senior Director · Hinjewadi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"The Indian diet planning is unmatched. He didn't ask me to drink fancy protein shakes or starve. He tailored my Ghar-ka-khana (dal, sprouts, paneer, eggs, oats) and showed me how portion control works. Truly a fitness guru."</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">RS</div>
+            <div class="author-info">
+              <h5>Rohan Shinde</h5>
+              <span>Civil Engineer · Kothrud</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p>"Clean, air-conditioned, private studio with high-grade equipment. Manoj Sir pushes you just the right amount without causing injury. Best fitness investment I've made in the last 5 years."</p>
+          </div>
+          <div class="review-author-meta">
+            <div class="avatar">VS</div>
+            <div class="author-info">
+              <h5>Varsha Sawant</h5>
+              <span>Entrepreneur · Pune</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BOOKING / CONSULTATION WIDGET -->
+  <section class="booking-section" id="booking">
+    <div class="section-wrap">
+      <div class="booking-box">
+        <h3>Reserve Your 1-on-1 Studio Slot</h3>
+        <p class="subtitle">Select your goals and time slot below to start a direct WhatsApp inquiry with Coach Manoj Surve.</p>
+
+        <form id="waConsultForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Your Full Name</label>
+              <input type="text" id="custName" placeholder="e.g. Mandar Sharma" required>
+            </div>
+            <div class="form-group">
+              <label>Your WhatsApp Mobile</label>
+              <input type="tel" id="custPhone" placeholder="e.g. 98220XXXXX" required>
+            </div>
+            <div class="form-group">
+              <label>Primary Fitness Goal</label>
+              <select id="custGoal">
+                <option value="Fat Loss & Belly Fat Shred">🔥 Fat Loss & Belly Fat Shred</option>
+                <option value="Muscle Building & Hypertrophy">💪 Muscle Building & Strength</option>
+                <option value="Posture Correction & Back Pain Relief">🧘 Posture Correction & Back Pain Relief</option>
+                <option value="General Athletic Stamina & Health">⚡ General Stamina & Energy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Workout Slot</label>
+              <select id="custSlot">
+                <option value="Morning (6:00 AM - 8:30 AM)">🌅 Morning (6:00 AM - 8:30 AM)</option>
+                <option value="Mid-Morning (8:30 AM - 11:00 AM)">☀️ Mid-Morning (8:30 AM - 11:00 AM)</option>
+                <option value="Evening (5:00 PM - 7:30 PM)">🌆 Evening (5:00 PM - 7:30 PM)</option>
+                <option value="Night (7:30 PM - 9:30 PM)">🌙 Night (7:30 PM - 9:30 PM)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Any Past Injury or Medical History? (Optional)</label>
+              <input type="text" id="custNotes" placeholder="e.g. Lower back stiffness, knee pain, or completely beginner">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-wa">
+            💬 Send Consultation Request via WhatsApp →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO LOCATION & HOURS -->
+  <section class="location-section" id="contact">
+    <div class="section-wrap">
+      <div class="section-header">
+        <span class="section-tag">Conveniently Located</span>
+        <h2 class="section-title">Visit the Kothrud Studio</h2>
+        <p class="section-desc">Located in peaceful State Bank Nagar, behind Vanaz Company with easy access from Paud Road and Karve Road.</p>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-details">
+          <div class="loc-card">
+            <div class="loc-icon">📍</div>
+            <div class="loc-info">
+              <h4>Studio Address</h4>
+              <p>F/4 State Bank Nagar Co-operative Housing Society, Behind Vanaz Company, Alkapuri Society, Kothrud, Pune, Maharashtra 411038</p>
+            </div>
+          </div>
+
+          <div class="loc-card">
+            <div class="loc-icon">⏰</div>
+            <div class="loc-info">
+              <h4>Training Hours</h4>
+              <p><strong>Monday – Saturday:</strong> 6:00 AM – 10:00 PM<br>
+              <strong>Sunday:</strong> Open for Special Consultations by Appointment</p>
+            </div>
+          </div>
+
+          <div class="loc-card">
+            <div class="loc-icon">📞</div>
+            <div class="loc-info">
+              <h4>Direct Inquiries</h4>
+              <p><strong>Call / WhatsApp:</strong> <a href="https://wa.me/918055444460">+91 80554 44460</a><br>
+              <strong>Coach:</strong> Manoj Surve ("Fitness Guru")</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-preview-card">
+          <h4>Google Maps Directions</h4>
+          <p>Find us easily in Kothrud behind Vanaz Company. Click below for 1-tap driving directions straight to our studio entrance.</p>
+          <a href="https://maps.google.com/?cid=17112854824834715056" target="_blank" rel="noopener" class="btn-maps">
+            🗺️ Open Live Directions in Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>Fitness Guru Manoj Surve</h3>
+        <p>Pune’s Highest-Rated Private 1-on-1 Personal Training Studio · Kothrud</p>
+      </div>
+      <div>
+        <a href="https://wa.me/918055444460" target="_blank" rel="noopener" class="btn-primary" style="padding:10px 20px; font-size:13px;">
+          💬 WhatsApp Coach Manoj (+91 80554 44460)
+        </a>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <div>© 2026 Fitness Guru Manoj Surve’s Personal Training Studio. All rights reserved.</div>
+      <div>Bespoke Concept & Web Architecture by Harshal</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20saw%20your%20studio%20website%20and%20want%20to%20inquire%20about%20personal%20training%20slots." class="floating-wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp Coach Manoj">
+    💬
+    <span class="floating-wa-tooltip">Chat with Coach Manoj</span>
+  </a>
+
+  <!-- MOBILE STICKY BOTTOM BAR -->
+  <div class="mobile-sticky-bar">
+    <div class="mobile-bar-actions">
+      <a href="tel:+918055444460" class="btn-mobile-call">
+        📞 Call Studio
+      </a>
+      <a href="https://wa.me/918055444460?text=Hi%20Manoj%20Sir%2C%20I%20saw%20your%20studio%20website%20and%20would%20like%20to%20book%20a%20consultation." class="btn-mobile-wa" target="_blank" rel="noopener">
+        💬 WhatsApp (5.0★)
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const goal = document.getElementById('custGoal').value;
+      const slot = document.getElementById('custSlot').value;
+      const notes = document.getElementById('custNotes').value.trim();
+
+      let msg = `Hi Manoj Sir! My name is ${name} (${phone}).\nI saw your studio website and would love to reserve a 1-on-1 consultation for:\n- Goal: ${goal}\n- Preferred Slot: ${slot}`;
+      if (notes) {
+        msg += `\n- Notes: ${notes}`;
+      }
+      msg += `\nPlease let me know your availability!`;
+
+      const waUrl = `https://wa.me/918055444460?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+  </script>
+</body>
+</html>
