@@ -17,11 +17,11 @@
   --text-xl: 1.5625rem;
   --text-2xl: 1.953rem;
   --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.15rem, 3.4vw + 0.5rem, 3.4rem);
-  --text-display: clamp(2.5rem, 4.4vw + 0.75rem, 4.5rem);
-  --text-section: clamp(2rem, 2.4vw + 1rem, 3.125rem);
+  --text-display-s: clamp(2.1rem, 3.2vw + 0.5rem, 3.2rem);
+  --text-display: clamp(2.25rem, 3.4vw + 0.6rem, 3.55rem);
+  --text-section: clamp(1.9rem, 2.2vw + 1rem, 2.9rem);
   --text-title: clamp(1.2rem, 0.7vw + 0.875rem, 1.5rem);
-  --text-lead: clamp(1.0625rem, 0.35vw + 0.95rem, 1.25rem);
+  --text-lead: clamp(1rem, 0.3vw + 0.9rem, 1.15rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -30,31 +30,31 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  --color-paper: oklch(96.2% 0.006 210);
-  --color-paper-2: oklch(92.4% 0.009 210);
-  --color-paper-3: oklch(88.2% 0.011 210);
-  --color-ink: oklch(19.5% 0.016 200);
-  --color-ink-2: oklch(36.5% 0.014 200);
-  --color-muted: oklch(46.5% 0.012 200);
-  --color-rule: oklch(81.5% 0.012 205);
-  --color-accent: oklch(43.5% 0.135 162);
-  --color-accent-2: oklch(36.5% 0.125 162);
-  --color-accent-ink: oklch(98% 0.006 162);
-  --color-focus: oklch(47% 0.185 162);
-  --color-scrim: oklch(16% 0.018 205 / 0.88);
+  --color-paper: oklch(98.1% 0.007 82);
+  --color-paper-2: oklch(95.2% 0.011 80);
+  --color-paper-3: oklch(91.5% 0.014 78);
+  --color-surface: oklch(99.5% 0.003 82);
+  --color-ink: oklch(20.5% 0.014 65);
+  --color-ink-2: oklch(38% 0.014 65);
+  --color-muted: oklch(49% 0.012 68);
+  --color-rule: oklch(86% 0.014 78);
+  --color-accent: oklch(68% 0.105 74);
+  --color-accent-2: oklch(61% 0.115 72);
+  --color-accent-ink: oklch(18% 0.014 65);
+  --color-focus: oklch(54% 0.14 72);
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(46% 0.13 155);
 
-  --font-display: "Clash Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Erode", Georgia, ui-serif, serif;
   --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-display);
 
   --container: 1440px;
   --gutter: 64px;
   --gap-columns: 32px;
-  --section-gap-s: 96px;
-  --section-gap: 128px;
-  --section-gap-l: 160px;
+  --section-gap-s: 88px;
+  --section-gap: 112px;
+  --section-gap-l: 144px;
 
   --z-base: 1;
   --z-raised: 10;
@@ -65,10 +65,12 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  --radius-card: 4px;
-  --radius-input: 4px;
+  --radius-card: 10px;
+  --radius-input: 8px;
   --radius-pill: 999px;
   --rule-hair: 1px;
-  --shadow-card: 0 1px 2px oklch(20% 0.01 205 / 0.05);
-  --tracking-display: -0.025em;
+  --shadow-card: 0 18px 40px -16px oklch(24% 0.02 70 / 0.12);
+  --shadow-diorama: drop-shadow(0 28px 42px oklch(25% 0.02 70 / 0.16));
+  --shadow-pin: 0 14px 28px -10px oklch(22% 0.02 70 / 0.18);
+  --tracking-display: -0.02em;
 }

@@ -7,14 +7,14 @@
   <meta name="description" content="Scan Reality Private Limited (CIN U70109PN2019PTC187761) provides residential and commercial property advisory across Balewadi, Baner, and West Pune.">
 
   <meta property="og:title" content="Scan Reality Pvt. Ltd. | Balewadi &amp; Baner Property Advisory">
-  <meta property="og:description" content="4.9/5 rated across 180+ reviews. Residential, commercial, and land advisory from Speciality Business Center, Balewadi, Pune.">
-  <meta property="og:image" content="https://harshu777.github.io/pune-website-demos/scanreality/assets/hero-balewadi-skyline.jpg">
+  <meta property="og:description" content="4.9/5 rated across 180+ Justdial reviews. Residential, commercial, and land advisory from Speciality Business Center, Balewadi, Pune.">
+  <meta property="og:image" content="https://harshu777.github.io/pune-website-demos/scanreality/assets/hero-isometric-diorama.jpg">
   <meta property="og:url" content="https://harshu777.github.io/pune-website-demos/scanreality/">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link href="https://api.fontshare.com/v2/css?f[]=erode@700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=5">
 
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -30,12 +30,15 @@
     <div class="container site-nav">
       <a class="brand-link" href="#top" aria-label="Scan Reality Private Limited home">
         <span class="brand-mark" data-slot="logo" data-alt="Official Scan Reality Pvt. Ltd. company logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-            <rect x="8" y="8" width="8" height="8" />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2L20 9L12 22L4 9L12 2Z" />
+            <path d="M12 2V22M4 9H20" />
           </svg>
         </span>
-        <span class="brand-name">Scan Reality</span>
+        <span class="brand-text">
+          <span class="brand-name">Scan Reality</span>
+          <span class="brand-sub">West Pune Property Advisory</span>
+        </span>
       </a>
 
       <nav aria-label="Primary navigation">
@@ -43,11 +46,15 @@
           <li><a href="#corridors">Corridors</a></li>
           <li><a href="#residential">Residential</a></li>
           <li><a href="#commercial">Commercial</a></li>
+          <li><a href="#process">Process</a></li>
           <li><a href="#office">Office</a></li>
         </ul>
       </nav>
 
-      <a class="btn btn--quiet btn--nav" href="#brief">Schedule visit</a>
+      <div class="nav-right">
+        <span class="nav-rating">Justdial <strong>4.9 / 5</strong> (180+ reviews)</span>
+        <a class="btn btn--nav" href="#brief">Schedule site visit</a>
+      </div>
     </div>
   </header>
 
@@ -55,48 +62,115 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <h1 class="hero__title">Clear property advisory in Balewadi and Baner.</h1>
-          <p class="hero__lede">Verified residential and commercial property guidance in West Pune.</p>
-          <div class="hero__actions">
-            <a class="btn" href="#brief">Book a site visit</a>
-            <a class="btn btn--quiet" href="#corridors">See micro-markets</a>
+          <h1 class="hero__title">Property advisory built on facts, never pressure.</h1>
+          <p class="hero__lede">Verified residential and commercial guidance across Balewadi and Baner, Pune.</p>
+
+          <ul class="hero__checks">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>4.9 / 5 Justdial (180+ reviews)</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Incorporated 2019 in Pune</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Transparent carpet ratios</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>End-to-end possession support</span>
+            </li>
+          </ul>
+
+          <div class="brief-card" id="brief">
+            <h2 class="brief-card__title">Build your 30-second site-visit brief</h2>
+
+            <fieldset class="seg">
+              <legend class="visually-hidden">Requirement type</legend>
+              <div class="seg__row">
+                <input type="radio" name="intent" id="int-buy" value="Buy Residential" checked>
+                <label for="int-buy">Buy residential</label>
+                <input type="radio" name="intent" id="int-comm" value="Commercial Space">
+                <label for="int-comm">Commercial spaces</label>
+                <input type="radio" name="intent" id="int-plot" value="Land or Plot">
+                <label for="int-plot">Plots &amp; land</label>
+                <input type="radio" name="intent" id="int-rent" value="Rental & Agreement">
+                <label for="int-rent">Rental leases</label>
+              </div>
+            </fieldset>
+
+            <div class="brief-selects">
+              <div class="field">
+                <label for="corridor-select">Preferred corridor</label>
+                <select id="corridor-select">
+                  <option value="Balewadi / Baner">Balewadi / Baner</option>
+                  <option value="Balewadi High Street">Balewadi High Street</option>
+                  <option value="Wakad">Wakad</option>
+                  <option value="Hinjewadi">Hinjewadi</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="config-select">Unit configuration</label>
+                <select id="config-select">
+                  <option value="2 BHK Residence">2 BHK Residence</option>
+                  <option value="3 BHK Residence" selected>3 BHK Residence</option>
+                  <option value="4 BHK Residence">4 BHK Residence</option>
+                  <option value="Office / Retail Space">Office / Retail Space</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="brief-actions">
+              <a class="btn btn--primary-grow" id="brief-mailto" href="mailto:patilanil1001@gmail.com">Send site-visit brief</a>
+              <button class="btn btn--quiet" id="brief-copy" type="button">Copy brief</button>
+            </div>
+
+            <div class="brief-meta">
+              <span>Speciality Business Center, Balewadi</span>
+              <span>Corporate ID U70109PN2019PTC187761</span>
+            </div>
+            <p class="brief-status" id="brief-status" aria-live="polite"></p>
           </div>
-          <dl class="hero__meta">
-            <div class="hero__meta-item">
-              <dt>Incorporated</dt>
-              <dd class="num">2019</dd>
-            </div>
-            <div class="hero__meta-item">
-              <dt>Justdial rating</dt>
-              <dd class="num">4.9 / 5</dd>
-            </div>
-            <div class="hero__meta-item">
-              <dt>Client reviews</dt>
-              <dd class="num">180+</dd>
-            </div>
-          </dl>
         </div>
 
-        <figure class="hero__media" data-reveal>
-          <div class="hero__stage" id="hero-stage">
-            <div class="hero__slab" id="hero-slab">
-              <div class="hero__backplate" aria-hidden="true"></div>
-              <div class="hero__depth-edge" aria-hidden="true"></div>
-              <div class="hero__slab-side" aria-hidden="true"></div>
-              <div class="hero__slab-bottom" aria-hidden="true"></div>
-              <div class="frame hero__frame" data-slot="hero" data-alt="Contemporary residential and commercial towers in Balewadi-Baner, West Pune at twilight">
-                <img src="./assets/hero-balewadi-skyline.jpg" width="1344" height="756" alt="Mixed-use glass and concrete high-rise towers along a tree-lined avenue in Balewadi-Baner, Pune" fetchpriority="high" decoding="async">
-                <div class="hero__sheen" data-keep aria-hidden="true"></div>
-              </div>
-              <div class="hero__beacon">West Pune</div>
-              <div class="hero__plaque">
-                <strong>Speciality Business Center</strong>
-                <span>Office 307, Balewadi</span>
-              </div>
+        <div class="diorama" id="hero-stage">
+          <div class="diorama__scene" id="hero-slab">
+            <div class="pin pin--balewadi">
+              <strong>Balewadi High Street</strong>
+              <span>Retail &amp; residential hub</span>
             </div>
+            <div class="pin pin--baner">
+              <strong>Baner Road</strong>
+              <span>2, 3 &amp; 4 BHK towers</span>
+            </div>
+            <div class="pin pin--office">
+              <strong>Speciality Business Center</strong>
+              <span>Office 307, Balewadi</span>
+            </div>
+
+            <figure class="diorama__figure" data-slot="hero" data-alt="3D isometric Balewadi-Baner architectural maquette">
+              <img src="./assets/hero-isometric-diorama.jpg" width="1152" height="864" alt="3D isometric architectural model of Balewadi and Baner residential towers and commercial office plaza" fetchpriority="high" decoding="async">
+            </figure>
+
+            <ul class="diorama__chips">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Pros &amp; cons on every project</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Vetted builder records</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Balewadi, Pune 411045</span>
+              </li>
+            </ul>
           </div>
-          <figcaption class="caption">Balewadi High Street corridor.</figcaption>
-        </figure>
+          <p class="diorama__caption">Balewadi, Baner and Wakad coverage.</p>
+        </div>
       </div>
     </section>
 
@@ -104,7 +178,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">West Pune micro-markets we cover daily.</h2>
-          <p class="section-intro">Honest project comparisons and realistic pricing across Pune’s IT and residential corridors.</p>
+          <p class="section-intro">Side-by-side pricing across Pune’s fastest-growing residential and IT corridors.</p>
         </div>
 
         <table class="corridor-table">
@@ -158,7 +232,7 @@
         </div>
 
         <figure class="hero__media" data-reveal style="--i: 1">
-          <div class="frame frame--43" data-slot="residential" data-alt="Sunlit 3 BHK living room with wide glass balcony overlooking Pune hills">
+          <div class="frame" data-slot="residential" data-alt="Sunlit 3 BHK living room with wide glass balcony overlooking Pune hills">
             <img src="./assets/residence-interior.jpg" width="1152" height="864" alt="Sunlit 3 BHK apartment living room with limestone flooring and balcony overlooking green West Pune hills" loading="lazy" decoding="async">
           </div>
           <figcaption class="caption">Natural ventilation, carpet ratio, and hill-facing orientation checks.</figcaption>
@@ -188,7 +262,7 @@
         </div>
 
         <figure class="hero__media practice-split__media" data-reveal style="--i: 1">
-          <div class="frame frame--43" data-slot="commercial" data-alt="Commercial business center facade with limestone cladding and glass lobby in Baner-Balewadi">
+          <div class="frame" data-slot="commercial" data-alt="Commercial business center facade with limestone cladding and glass lobby in Baner-Balewadi">
             <img src="./assets/commercial-baner.jpg" width="1152" height="864" alt="Commercial business center exterior with limestone facade, glass lobby, and shaded plaza in morning light" loading="lazy" decoding="async">
           </div>
           <figcaption class="caption">Speciality Business Center neighbourhood, Balewadi, Pune.</figcaption>
@@ -200,7 +274,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">Support from first tour to final keys.</h2>
-          <p class="section-intro">Rated 4.9 stars on Justdial for patient comparisons and possession follow-through.</p>
+          <p class="section-intro">Rated 4.9 stars on Justdial for steady follow-through.</p>
         </div>
 
         <ol class="steps-ol">
@@ -224,74 +298,11 @@
       </div>
     </section>
 
-    <section class="band band--tinted" id="brief">
-      <div class="container brief-grid">
-        <div class="brief-controls">
-          <div>
-            <h2 class="section-title">Build a site-visit brief in thirty seconds.</h2>
-            <p class="section-intro">Choose your requirement and corridor to prepare an enquiry for Anil Patil’s team.</p>
-          </div>
-
-          <fieldset class="seg">
-            <legend>Requirement type</legend>
-            <div class="seg__row">
-              <input type="radio" name="intent" id="int-buy" value="Buy Residential" checked>
-              <label for="int-buy">Buy residential</label>
-              <input type="radio" name="intent" id="int-comm" value="Lease / Buy Commercial">
-              <label for="int-comm">Commercial space</label>
-              <input type="radio" name="intent" id="int-rent" value="Rent / Lease Agreement">
-              <label for="int-rent">Rental &amp; agreement</label>
-              <input type="radio" name="intent" id="int-plot" value="Land / Plot Advisory">
-              <label for="int-plot">Land or plot</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="seg">
-            <legend>Preferred corridor</legend>
-            <div class="seg__row">
-              <input type="radio" name="corridor" id="cor-balewadi" value="Balewadi" checked>
-              <label for="cor-balewadi">Balewadi</label>
-              <input type="radio" name="corridor" id="cor-baner" value="Baner">
-              <label for="cor-baner">Baner</label>
-              <input type="radio" name="corridor" id="cor-wakad" value="Wakad">
-              <label for="cor-wakad">Wakad</label>
-              <input type="radio" name="corridor" id="cor-hinjewadi" value="Hinjewadi">
-              <label for="cor-hinjewadi">Hinjewadi</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="seg">
-            <legend>Unit configuration</legend>
-            <div class="seg__row">
-              <input type="radio" name="config" id="cfg-2bhk" value="2 BHK Residence">
-              <label for="cfg-2bhk">2 BHK</label>
-              <input type="radio" name="config" id="cfg-3bhk" value="3 BHK Residence" checked>
-              <label for="cfg-3bhk">3 BHK</label>
-              <input type="radio" name="config" id="cfg-4bhk" value="4 BHK / Penthouse">
-              <label for="cfg-4bhk">4 BHK</label>
-              <input type="radio" name="config" id="cfg-office" value="Office / Retail Space">
-              <label for="cfg-office">Office / retail</label>
-            </div>
-          </fieldset>
-        </div>
-
-        <aside class="brief-summary" aria-label="Prepared enquiry brief">
-          <h3>Your site-visit brief</h3>
-          <p class="brief-preview" id="brief-text">Hello Scan Reality team, I am looking for Buy Residential (3 BHK Residence) in Balewadi, Pune. Please share site-visit timings.</p>
-          <div class="brief-actions">
-            <a class="btn" id="brief-mailto" href="mailto:patilanil1001@gmail.com">Send enquiry by email</a>
-            <button class="btn btn--quiet" id="brief-copy" type="button">Copy brief</button>
-          </div>
-          <p class="brief-status" id="brief-status" aria-live="polite"></p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="band band--compact" id="office">
+    <section class="band band--tinted band--compact" id="office">
       <div class="container office-grid">
-        <div>
+        <div data-reveal>
           <h2 class="section-title">Visit Speciality Business Center, Balewadi.</h2>
-          <p class="section-intro">Registered private limited advisory operating in Pune since November 2019.</p>
+          <p class="section-intro">Registered advisory operating in Pune since 2019.</p>
         </div>
 
         <dl class="office-dl">
@@ -300,7 +311,7 @@
             <dd>Scan Reality Private Limited</dd>
           </div>
           <div class="office-dl__row">
-            <dt>CIN</dt>
+            <dt>Corporate ID</dt>
             <dd class="num">U70109PN2019PTC187761</dd>
           </div>
           <div class="office-dl__row">
@@ -343,18 +354,26 @@
     // Optional: set Scan Reality's official WhatsApp number (91XXXXXXXXXX) to switch primary CTA to direct WhatsApp
     const CLIENT_WHATSAPP = "";
 
-    const briefTextEl = document.getElementById("brief-text");
+    const corridorSel = document.getElementById("corridor-select");
+    const configSel = document.getElementById("config-select");
     const briefMailtoEl = document.getElementById("brief-mailto");
     const briefCopyBtn = document.getElementById("brief-copy");
     const briefStatusEl = document.getElementById("brief-status");
 
-    function updateBrief() {
+    function buildBriefMessage() {
       const intent = document.querySelector('input[name="intent"]:checked')?.value || "Buy Residential";
-      const corridor = document.querySelector('input[name="corridor"]:checked')?.value || "Balewadi";
-      const config = document.querySelector('input[name="config"]:checked')?.value || "3 BHK Residence";
-      const msg = `Hello Scan Reality team, I am looking for ${intent} (${config}) in ${corridor}, Pune. Please share site-visit timings.`;
-      briefTextEl.textContent = msg;
+      const corridor = corridorSel ? corridorSel.value : "Balewadi / Baner";
+      const config = configSel ? configSel.value : "3 BHK Residence";
+      return {
+        intent,
+        corridor,
+        config,
+        msg: `Hello Scan Reality team, I am looking for ${intent} (${config}) in ${corridor}, Pune. Please share site-visit timings at Speciality Business Center.`
+      };
+    }
 
+    function updateBrief() {
+      const { intent, corridor, msg } = buildBriefMessage();
       if (CLIENT_WHATSAPP) {
         briefMailtoEl.href = `https://wa.me/${CLIENT_WHATSAPP}?text=${encodeURIComponent(msg)}`;
         briefMailtoEl.textContent = "Send brief on WhatsApp";
@@ -366,25 +385,25 @@
       }
     }
 
-    document.querySelectorAll('#brief input[type="radio"]').forEach((el) => {
+    document.querySelectorAll('#brief input[type="radio"], #brief select').forEach((el) => {
       el.addEventListener("change", updateBrief);
     });
     updateBrief();
 
     briefCopyBtn.addEventListener("click", () => {
-      const text = briefTextEl.textContent;
+      const { msg } = buildBriefMessage();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
+        navigator.clipboard.writeText(msg).then(() => {
           briefStatusEl.textContent = "Enquiry brief copied to clipboard.";
         }).catch(() => {
-          briefStatusEl.textContent = "Select and copy the brief text above.";
+          briefStatusEl.textContent = msg;
         });
       } else {
-        briefStatusEl.textContent = "Select and copy the brief text above.";
+        briefStatusEl.textContent = msg;
       }
     });
 
-    // 3D interactive tilt for hero architectural stage
+    // Subtle 3D interactive tilt on isometric diorama
     const heroStage = document.getElementById("hero-stage");
     const heroSlab = document.getElementById("hero-slab");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -396,23 +415,19 @@
         const rect = heroStage.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width;
         const ny = (e.clientY - rect.top) / rect.height;
-        const ry = -14 + (nx - 0.5) * 22;
-        const rx = 7 + (0.5 - ny) * 16;
+        const ry = -4 + (nx - 0.5) * 14;
+        const rx = 3 + (0.5 - ny) * 10;
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(() => {
           heroSlab.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
           heroSlab.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-          heroSlab.style.setProperty("--sx", `${(nx * 100).toFixed(1)}%`);
-          heroSlab.style.setProperty("--sy", `${(ny * 100).toFixed(1)}%`);
         });
       });
 
       heroStage.addEventListener("pointerleave", () => {
         if (rafId) cancelAnimationFrame(rafId);
-        heroSlab.style.setProperty("--ry", "-14deg");
-        heroSlab.style.setProperty("--rx", "7deg");
-        heroSlab.style.setProperty("--sx", "30%");
-        heroSlab.style.setProperty("--sy", "25%");
+        heroSlab.style.setProperty("--ry", "-4deg");
+        heroSlab.style.setProperty("--rx", "3deg");
       });
     }
 
