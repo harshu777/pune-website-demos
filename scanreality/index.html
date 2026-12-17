@@ -12,26 +12,30 @@
   <meta property="og:url" content="https://harshu777.github.io/pune-website-demos/scanreality/">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="./globals.css?v=1">
+  <link rel="stylesheet" href="./globals.css?v=2">
 </head>
 <body>
-  <!-- A. Sticky Header / Navbar -->
+  <!-- A. Two-Tier Sticky Header -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-lockup" href="#top" aria-label="Scan Reality Private Limited Home">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 2L20 9L12 22L4 9L12 2Z" />
-            <path d="M12 2V22M4 9H20" />
-          </svg>
-        </span>
-        <span>
-          <span class="brand-title">SCAN REALITY</span>
-          <span class="brand-subtitle">PVT. LTD. • West Pune Property Advisory</span>
-        </span>
-      </a>
+    <div class="container">
+      <div class="header-top">
+        <a class="brand-lockup" href="#top" aria-label="Scan Reality Private Limited Home">
+          <img class="brand-logo-img" src="./assets/scan-reality-logo.png" width="146" height="112" alt="Scan Reality Pvt. Ltd. Logo">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-tagline">West Pune Property Advisory</span>
+        </a>
 
-      <nav aria-label="Primary Navigation">
+        <div class="header-utility">
+          <span class="rating-pill">Justdial <span class="star">★</span> 4.9 (180+ Reviews)</span>
+          <a class="btn-phone" href="tel:+919850000000" title="Replace with verified Scan Reality phone number">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 98500 00000
+          </a>
+          <a class="btn-blue" href="#site-visits">Schedule Site Visit →</a>
+        </div>
+      </div>
+
+      <nav class="header-nav-bar" aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#corridors">Corridors</a></li>
           <li><a href="#residential">Residential</a></li>
@@ -41,39 +45,42 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-
-      <div class="header-utility">
-        <span class="header-rating-badge">Justdial <span class="star">★</span> <strong>4.9</strong> (180+ Reviews)</span>
-        <div class="header-actions">
-          <a class="btn-phone" href="tel:+919850000000" title="Replace with verified Scan Reality office phone">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +91 98500 00000
-          </a>
-          <a class="btn-gold" href="#site-visits">Schedule Site Visit →</a>
-        </div>
-      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- B. Hero Section (Split Grid + Layered 3D Diorama & Floating Callouts) -->
+    <!-- B. Hero Section (Blue + Gold Headline + 3D Diorama) -->
     <section class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="eyebrow-pill"><span class="spark">✦</span> WEST PUNE'S INDEPENDENT PROPERTY ADVISORY • ESTD. 2019</span>
 
-          <h1 class="hero-title">Property Advisory <span class="accent">Built on Facts</span>, Not Sales Pressure.</h1>
+          <h1 class="hero-title">
+            Property Advisory <span class="c-blue">Built on</span> <span class="c-gold">Facts,</span> Not Sales Pressure.
+          </h1>
 
           <p class="hero-subtitle">Verified residential and commercial property guidance in Balewadi &amp; Baner. No pressure, no inflated claims—just transparent carpet ratios, title vetting, and genuine pricing.</p>
 
-          <div class="hero-trust-grid">
-            <span class="trust-pill"><span class="check">✓</span> 4.9/5 Justdial (180+ Reviews)</span>
-            <span class="trust-pill"><span class="check">✓</span> 1,200+ Guided Site Tours</span>
-            <span class="trust-pill"><span class="check">✓</span> MahRERA Registered Advisory</span>
-            <span class="trust-pill"><span class="check">✓</span> Verified Carpet Areas</span>
+          <div class="hero-trust-strip">
+            <span class="trust-inline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              4.9★ Justdial
+            </span>
+            <span class="trust-inline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              1,200+ Guided Tours
+            </span>
+            <span class="trust-inline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              MahRERA Vetted Guidance
+            </span>
+            <span class="trust-inline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Zero Sales Pressure
+            </span>
           </div>
 
-          <!-- Embedded Hero Site-Visit Brief Builder Card -->
+          <!-- Embedded Quick Brief Card -->
           <div class="hero-brief-card" id="hero-brief">
             <h2>Build Your 30-Second Site-Visit Brief</h2>
 
@@ -86,7 +93,7 @@
 
             <div class="brief-select-row">
               <div class="brief-field">
-                <label for="hero-corridor">Preferred Corridor:</label>
+                <label for="hero-corridor">Preferred Corridor</label>
                 <select class="brief-select" id="hero-corridor" data-sync-select="corridor">
                   <option value="Balewadi / Baner">Balewadi / Baner</option>
                   <option value="Balewadi High Street">Balewadi High Street</option>
@@ -95,7 +102,7 @@
                 </select>
               </div>
               <div class="brief-field">
-                <label for="hero-config">Unit Configuration:</label>
+                <label for="hero-config">Unit Configuration</label>
                 <select class="brief-select" id="hero-config" data-sync-select="config">
                   <option value="2 BHK Residence">2 BHK Residence</option>
                   <option value="3 BHK Residence" selected>3 BHK Residence</option>
@@ -104,8 +111,6 @@
                 </select>
               </div>
             </div>
-
-            <p class="hero-brief-preview" id="hero-brief-preview">Hello Scan Reality team, I am looking for Buy Residential (3 BHK Residence) in Balewadi / Baner, Pune. Please share suitable site-visit timings.</p>
 
             <div class="hero-brief-actions">
               <a class="btn-gold" id="hero-mailto-btn" href="mailto:patilanil1001@gmail.com">Generate Site-Visit Brief →</a>
@@ -122,12 +127,12 @@
             <img class="hero-diorama-img" src="./assets/hero-3d-diorama.png" width="2000" height="1500" alt="3D isometric architectural maquette of Balewadi High Street residential towers and Speciality Business Center commercial building" fetchpriority="high" decoding="async">
 
             <svg class="hero-connectors" viewBox="0 0 680 510" fill="none" aria-hidden="true">
-              <polyline points="145,92 225,92 245,145" stroke="#c28e46" stroke-width="1.2" />
-              <circle cx="245" cy="145" r="3" fill="#c28e46" />
-              <polyline points="500,58 430,58 380,108" stroke="#c28e46" stroke-width="1.2" />
-              <circle cx="380" cy="108" r="3" fill="#c28e46" />
-              <polyline points="575,188 575,232 490,248" stroke="#c28e46" stroke-width="1.2" />
-              <circle cx="490" cy="248" r="3" fill="#c28e46" />
+              <polyline points="145,92 225,92 245,145" stroke="#0070c0" stroke-width="1.2" />
+              <circle cx="245" cy="145" r="3.5" fill="#0070c0" />
+              <polyline points="500,58 430,58 380,108" stroke="#0070c0" stroke-width="1.2" />
+              <circle cx="380" cy="108" r="3.5" fill="#0070c0" />
+              <polyline points="575,188 575,232 490,248" stroke="#c88d3a" stroke-width="1.2" />
+              <circle cx="490" cy="248" r="3.5" fill="#c88d3a" />
             </svg>
 
             <div class="callout-badge callout-balewadi">
@@ -147,7 +152,6 @@
 
             <div class="floating-metrics-stack">
               <span class="metric-chip">Verified Carpet Area Checks</span>
-              <span class="metric-chip">Vetted Builder Track Records</span>
               <span class="metric-chip">Yield: 4.8% – 5.5%</span>
             </div>
 
@@ -157,8 +161,8 @@
       </div>
     </section>
 
-    <!-- C. Micro-Markets Section -->
-    <section class="section-block section-block--alt" id="corridors">
+    <!-- C. West Pune Micro-Markets Section -->
+    <section class="section-block" id="corridors">
       <div class="container">
         <div class="section-header-center">
           <h2 class="section-title">West Pune Micro-Markets We Cover Daily</h2>
@@ -192,16 +196,16 @@
         </div>
 
         <div class="stats-strip">
-          <span>★ 4.9 / 5 Justdial Rating (180+ Reviews)</span>
-          <span>• Incorporated Nov 2019 (RoC Pune)</span>
-          <span>• CIN: U70109PN2019PTC187761</span>
-          <span>• Directors: Anil Patil &amp; Amit Kulkarni</span>
+          <span>Incorporated 2019</span>
+          <span>• 4.9/5 Justdial Rating</span>
+          <span>• 180+ Client Reviews</span>
+          <span>• 1,200+ Guided Families</span>
         </div>
       </div>
     </section>
 
-    <!-- D1. Residential Feature Split -->
-    <section class="section-block" id="residential">
+    <!-- D1. Residential Split Section -->
+    <section class="section-block section-block--alt" id="residential">
       <div class="container split-feature">
         <div>
           <h2 class="section-title">Homes Shortlisted on Facts, Never Sales Pressure</h2>
@@ -242,17 +246,17 @@
 
         <div class="feature-media-frame">
           <img src="./assets/residential-pune-balcony.jpg" width="2000" height="1500" alt="Sunlit luxury 3BHK living room opening to a wooden balcony overlooking green West Pune hills" loading="lazy" decoding="async">
-          <div class="media-caption-bar">Natural ventilation, carpet-ratio accuracy &amp; West Pune hill orientation checks</div>
+          <div class="media-caption-dark">✓ Natural ventilation check • ✓ Carpet ratio verification • ✓ Hill-facing orientation check</div>
         </div>
       </div>
     </section>
 
-    <!-- D2. Commercial Feature Split -->
-    <section class="section-block section-block--alt" id="commercial">
+    <!-- D2. Commercial Split Section -->
+    <section class="section-block" id="commercial">
       <div class="container split-feature split-feature--reverse">
         <div class="feature-media-frame">
           <img src="./assets/commercial-speciality-center.jpg" width="2000" height="1500" alt="Speciality Business Center Grade-A limestone and glass commercial building in Balewadi, Pune" loading="lazy" decoding="async">
-          <div class="media-caption-bar">Speciality Business Center • Office No. 307, Balewadi, Pune</div>
+          <div class="media-caption-dark media-caption-dark--left">Speciality Business Center neighborhood, Balewadi, Pune</div>
         </div>
 
         <div>
@@ -294,8 +298,8 @@
       </div>
     </section>
 
-    <!-- E. 4-Step Advisory Process -->
-    <section class="section-block" id="process">
+    <!-- E. 4-Step Process -->
+    <section class="section-block section-block--alt" id="process">
       <div class="container">
         <div class="section-header-center">
           <h2 class="section-title">Support From First Tour to Final Keys</h2>
@@ -304,25 +308,25 @@
 
         <div class="process-grid">
           <article class="process-step">
-            <span class="step-badge">STEP 01</span>
+            <span class="step-badge">01</span>
             <h3>Requirement Brief</h3>
             <p>Confirm carpet area needs, commute radius, and realistic all-inclusive budget before touring.</p>
           </article>
 
           <article class="process-step">
-            <span class="step-badge">STEP 02</span>
+            <span class="step-badge">02</span>
             <h3>Guided Site Tours</h3>
             <p>Compare shortlisted Balewadi and Baner projects side by side with candid pros and trade-offs.</p>
           </article>
 
           <article class="process-step">
-            <span class="step-badge">STEP 03</span>
+            <span class="step-badge">03</span>
             <h3>Valuation Check</h3>
             <p>Benchmark floor-rise, parking charges, and prevailing resale transaction rates before negotiating.</p>
           </article>
 
           <article class="process-step">
-            <span class="step-badge">STEP 04</span>
+            <span class="step-badge">04</span>
             <h3>Keys &amp; Handover</h3>
             <p>Coordinate agreement drafting, registration milestones, and final possession inspection cleanly.</p>
           </article>
@@ -330,8 +334,8 @@
       </div>
     </section>
 
-    <!-- F. Full Interactive Site-Visit Brief Builder -->
-    <section class="section-block section-block--alt" id="site-visits">
+    <!-- F. Full Interactive Site-Visit Brief Builder (2-Column Card) -->
+    <section class="section-block section-block--tint" id="site-visits">
       <div class="container">
         <div class="section-header-center">
           <h2 class="section-title">Prepare Your Site-Visit Brief</h2>
@@ -339,44 +343,49 @@
         </div>
 
         <div class="brief-builder-card">
-          <div class="brief-group">
-            <span class="brief-group-label">1. Requirement Type</span>
-            <div class="segmented-pills" role="group" aria-label="Full builder requirement type">
-              <button type="button" class="seg-btn active" data-sync="intent" data-value="Buy Residential">Buy Residential</button>
-              <button type="button" class="seg-btn" data-sync="intent" data-value="Commercial Spaces">Commercial Spaces</button>
-              <button type="button" class="seg-btn" data-sync="intent" data-value="Plots & Land">Plots &amp; Land</button>
-              <button type="button" class="seg-btn" data-sync="intent" data-value="Rental Leases">Rental Leases</button>
+          <div>
+            <div class="brief-group">
+              <span class="brief-group-label">1. Requirement Type</span>
+              <div class="segmented-pills" role="group" aria-label="Full builder requirement type">
+                <button type="button" class="seg-btn active" data-sync="intent" data-value="Buy Residential">Buy Residential</button>
+                <button type="button" class="seg-btn" data-sync="intent" data-value="Commercial Spaces">Commercial Spaces</button>
+                <button type="button" class="seg-btn" data-sync="intent" data-value="Plots & Land">Plots &amp; Land</button>
+                <button type="button" class="seg-btn" data-sync="intent" data-value="Rental Leases">Rental Leases</button>
+              </div>
+            </div>
+
+            <div class="brief-group">
+              <span class="brief-group-label">2. Preferred Corridor</span>
+              <div class="segmented-pills" role="group" aria-label="Full builder corridor">
+                <button type="button" class="seg-btn active" data-sync="corridor" data-value="Balewadi / Baner">Balewadi / Baner</button>
+                <button type="button" class="seg-btn" data-sync="corridor" data-value="Balewadi High Street">Balewadi High Street</button>
+                <button type="button" class="seg-btn" data-sync="corridor" data-value="Wakad">Wakad</button>
+                <button type="button" class="seg-btn" data-sync="corridor" data-value="Hinjewadi">Hinjewadi</button>
+              </div>
+            </div>
+
+            <div class="brief-group">
+              <span class="brief-group-label">3. Unit Configuration</span>
+              <div class="segmented-pills" role="group" aria-label="Full builder configuration">
+                <button type="button" class="seg-btn" data-sync="config" data-value="2 BHK Residence">2 BHK Residence</button>
+                <button type="button" class="seg-btn active" data-sync="config" data-value="3 BHK Residence">3 BHK Residence</button>
+                <button type="button" class="seg-btn" data-sync="config" data-value="4 BHK Residence">4 BHK Residence</button>
+                <button type="button" class="seg-btn" data-sync="config" data-value="Office / Retail Space">Office / Retail Space</button>
+              </div>
             </div>
           </div>
 
-          <div class="brief-group">
-            <span class="brief-group-label">2. Preferred Corridor</span>
-            <div class="segmented-pills" role="group" aria-label="Full builder corridor">
-              <button type="button" class="seg-btn active" data-sync="corridor" data-value="Balewadi / Baner">Balewadi / Baner</button>
-              <button type="button" class="seg-btn" data-sync="corridor" data-value="Balewadi High Street">Balewadi High Street</button>
-              <button type="button" class="seg-btn" data-sync="corridor" data-value="Wakad">Wakad</button>
-              <button type="button" class="seg-btn" data-sync="corridor" data-value="Hinjewadi">Hinjewadi</button>
+          <div>
+            <div class="brief-preview-box">
+              <span class="brief-preview-label">Your Site-Visit Brief:</span>
+              <p id="full-brief-preview">Hello Scan Reality team, I am looking for Buy Residential (3 BHK Residence) in Balewadi / Baner, Pune. Please share available listings and site-visit timings at Speciality Business Center.</p>
             </div>
-          </div>
 
-          <div class="brief-group">
-            <span class="brief-group-label">3. Unit Configuration</span>
-            <div class="segmented-pills" role="group" aria-label="Full builder configuration">
-              <button type="button" class="seg-btn" data-sync="config" data-value="2 BHK Residence">2 BHK Residence</button>
-              <button type="button" class="seg-btn active" data-sync="config" data-value="3 BHK Residence">3 BHK Residence</button>
-              <button type="button" class="seg-btn" data-sync="config" data-value="4 BHK Residence">4 BHK Residence</button>
-              <button type="button" class="seg-btn" data-sync="config" data-value="Office / Retail Space">Office / Retail Space</button>
+            <div class="brief-actions">
+              <a class="btn-blue" id="full-mailto-btn" href="mailto:patilanil1001@gmail.com">Send Enquiry by Email</a>
+              <button type="button" class="btn-outline" id="full-copy-btn">Copy Brief</button>
             </div>
-          </div>
-
-          <div class="brief-preview-box" id="full-brief-preview">
-            Hello Scan Reality team, I am looking for Buy Residential (3 BHK Residence) in Balewadi / Baner, Pune. Please share site-visit timings at Speciality Business Center.
-          </div>
-          <div class="brief-copy-feedback" id="brief-copy-feedback" aria-live="polite"></div>
-
-          <div class="brief-actions">
-            <a class="btn-gold" id="full-mailto-btn" href="mailto:patilanil1001@gmail.com">Send Enquiry by Email →</a>
-            <button type="button" class="btn-outline" id="full-copy-btn">Copy Brief</button>
+            <div class="brief-copy-feedback" id="brief-copy-feedback" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -385,29 +394,39 @@
 
   <!-- G. Footer -->
   <footer class="site-footer" id="contact">
-    <div class="container footer-grid">
-      <div class="footer-entity">
-        <strong>Scan Reality Private Limited</strong>
-        CIN: U70109PN2019PTC187761 • Incorporated Nov 2019 (RoC-Pune)<br>
-        Directors: Anil Patil &amp; Amit Anil Kulkarni<br>
-        Office No. 307, 3rd Floor, Speciality Business Center, Sr. No. 3/1/1/2, Near Silicon Valley, Balewadi-Baner, Pune 411045<br>
-        Email: <a href="mailto:patilanil1001@gmail.com">patilanil1001@gmail.com</a>
-      </div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-block">
+          <img class="footer-logo-img" src="./assets/scan-reality-logo.png" width="146" height="112" alt="Scan Reality Pvt. Ltd.">
+          <div class="footer-entity">
+            <strong>Scan Reality Private Limited</strong>
+            CIN: U70109PN2019PTC187761 • Incorporated Nov 2019 (RoC-Pune)<br>
+            Directors: Anil Patil and Amit Anil Kulkarni<br>
+            Office No. 307, 3rd Floor, Speciality Business Center, Near Silicon Valley, Balewadi, Baner, Pune 411045<br>
+            Email: <a href="mailto:patilanil1001@gmail.com">patilanil1001@gmail.com</a>
+          </div>
+        </div>
 
-      <div class="footer-right">
-        <ul class="footer-links">
-          <li><a href="#corridors">Corridors</a></li>
-          <li><a href="#residential">Residential</a></li>
-          <li><a href="#commercial">Commercial</a></li>
-          <li><a href="#site-visits">Site Visits</a></li>
-          <li><a href="https://www.linkedin.com/company/scan-reality-pvt-ltd/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        </ul>
+        <div class="footer-right">
+          <ul class="footer-links">
+            <li><a href="#corridors">Corridors</a></li>
+            <li><a href="#residential">Residential</a></li>
+            <li><a href="#commercial">Commercial</a></li>
+            <li><a href="#site-visits">Site Visits</a></li>
+            <li><a href="#process">Process</a></li>
+          </ul>
 
-        <div class="footer-badges">
-          <span class="trust-pill"><span class="check">★</span> Justdial 4.9 (180+ Reviews)</span>
-          <span class="trust-pill"><span class="check">✓</span> MahRERA Advisory Support</span>
+          <div class="footer-badges">
+            <span class="footer-badge-pill"><span class="gold">★</span> Justdial 4.9 (180+ Reviews)</span>
+            <span class="footer-badge-pill"><span class="blue">✓</span> MAHA-RERA Advisory Support</span>
+            <a class="linkedin-btn" href="https://www.linkedin.com/company/scan-reality-pvt-ltd/" target="_blank" rel="noopener noreferrer" aria-label="Scan Reality on LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9z"/></svg>
+            </a>
+          </div>
         </div>
       </div>
+
+      <p class="footer-copyright">© 2026 Scan Reality Private Limited. Balewadi &amp; Baner, West Pune.</p>
     </div>
   </footer>
 
@@ -418,7 +437,6 @@
       config: "3 BHK Residence"
     };
 
-    const heroPreview = document.getElementById("hero-brief-preview");
     const fullPreview = document.getElementById("full-brief-preview");
     const heroMailtoBtn = document.getElementById("hero-mailto-btn");
     const fullMailtoBtn = document.getElementById("full-mailto-btn");
@@ -428,7 +446,6 @@
 
     function renderBrief() {
       const msg = `Hello Scan Reality team, I am looking for ${state.intent} (${state.config}) in ${state.corridor}, Pune. Please share available listings and site-visit timings at Speciality Business Center.`;
-      heroPreview.textContent = msg;
       fullPreview.textContent = msg;
 
       const subject = encodeURIComponent(`Site Visit Brief: ${state.intent} in ${state.corridor}`);
@@ -466,12 +483,12 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
           buttonEl.textContent = "Copied!";
-          copyFeedback.textContent = "Brief copied to clipboard. Ready to paste in WhatsApp or email.";
+          copyFeedback.textContent = "Copied! Brief is ready to paste into WhatsApp or email.";
           setTimeout(() => {
             buttonEl.textContent = defaultLabel;
           }, 2200);
         }).catch(() => {
-          copyFeedback.textContent = "Copy unavailable here; please copy the highlighted brief above.";
+          copyFeedback.textContent = "Copy unavailable here; please copy the text from the preview box.";
         });
       }
     }
@@ -481,7 +498,7 @@
 
     renderBrief();
 
-    // Subtle 3D tilt on hero diorama
+    // Subtle 3D interactive tilt on hero diorama
     const heroVisual = document.getElementById("hero-visual");
     const dioramaStage = document.getElementById("hero-diorama-stage");
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
