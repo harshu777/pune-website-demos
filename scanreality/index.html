@@ -14,7 +14,7 @@
 
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
 
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -82,6 +82,8 @@
             <div class="hero__slab" id="hero-slab">
               <div class="hero__backplate" aria-hidden="true"></div>
               <div class="hero__depth-edge" aria-hidden="true"></div>
+              <div class="hero__slab-side" aria-hidden="true"></div>
+              <div class="hero__slab-bottom" aria-hidden="true"></div>
               <div class="frame hero__frame" data-slot="hero" data-alt="Contemporary residential and commercial towers in Balewadi-Baner, West Pune at twilight">
                 <img src="./assets/hero-balewadi-skyline.jpg" width="1344" height="756" alt="Mixed-use glass and concrete high-rise towers along a tree-lined avenue in Balewadi-Baner, Pune" fetchpriority="high" decoding="async">
                 <div class="hero__sheen" data-keep aria-hidden="true"></div>
@@ -394,8 +396,8 @@
         const rect = heroStage.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width;
         const ny = (e.clientY - rect.top) / rect.height;
-        const ry = (nx - 0.5) * 18;
-        const rx = (0.5 - ny) * 12;
+        const ry = -14 + (nx - 0.5) * 22;
+        const rx = 7 + (0.5 - ny) * 16;
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(() => {
           heroSlab.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
@@ -407,9 +409,9 @@
 
       heroStage.addEventListener("pointerleave", () => {
         if (rafId) cancelAnimationFrame(rafId);
-        heroSlab.style.setProperty("--ry", "-7deg");
-        heroSlab.style.setProperty("--rx", "3.5deg");
-        heroSlab.style.setProperty("--sx", "35%");
+        heroSlab.style.setProperty("--ry", "-14deg");
+        heroSlab.style.setProperty("--rx", "7deg");
+        heroSlab.style.setProperty("--sx", "30%");
         heroSlab.style.setProperty("--sy", "25%");
       });
     }
