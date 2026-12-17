@@ -78,10 +78,22 @@
         </div>
 
         <figure class="hero__media" data-reveal>
-          <div class="frame" data-slot="hero" data-alt="Contemporary residential and commercial towers in Balewadi-Baner, West Pune at twilight">
-            <img src="./assets/hero-balewadi-skyline.jpg" width="1344" height="756" alt="Mixed-use glass and concrete high-rise towers along a tree-lined avenue in Balewadi-Baner, Pune" fetchpriority="high" decoding="async">
+          <div class="hero__stage" id="hero-stage">
+            <div class="hero__slab" id="hero-slab">
+              <div class="hero__backplate" aria-hidden="true"></div>
+              <div class="hero__depth-edge" aria-hidden="true"></div>
+              <div class="frame hero__frame" data-slot="hero" data-alt="Contemporary residential and commercial towers in Balewadi-Baner, West Pune at twilight">
+                <img src="./assets/hero-balewadi-skyline.jpg" width="1344" height="756" alt="Mixed-use glass and concrete high-rise towers along a tree-lined avenue in Balewadi-Baner, Pune" fetchpriority="high" decoding="async">
+                <div class="hero__sheen" data-keep aria-hidden="true"></div>
+              </div>
+              <div class="hero__beacon">West Pune</div>
+              <div class="hero__plaque">
+                <strong>Speciality Business Center</strong>
+                <span>Office 307, Balewadi</span>
+              </div>
+            </div>
           </div>
-          <figcaption class="caption">Balewadi High Street and Baner corridor, West Pune.</figcaption>
+          <figcaption class="caption">Balewadi High Street corridor.</figcaption>
         </figure>
       </div>
     </section>
@@ -320,7 +332,7 @@
       </div>
       <div class="footer-base">
         <span>Balewadi, Baner, Pune 411045</span>
-        <span>CIN U70109PN2019PTC187761</span>
+        <span>Corporate ID U70109PN2019PTC187761</span>
       </div>
     </div>
   </footer>
@@ -369,6 +381,38 @@
         briefStatusEl.textContent = "Select and copy the brief text above.";
       }
     });
+
+    // 3D interactive tilt for hero architectural stage
+    const heroStage = document.getElementById("hero-stage");
+    const heroSlab = document.getElementById("hero-slab");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    if (heroStage && heroSlab && !reducedMotion && finePointer) {
+      let rafId = 0;
+      heroStage.addEventListener("pointermove", (e) => {
+        const rect = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const ry = (nx - 0.5) * 18;
+        const rx = (0.5 - ny) * 12;
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          heroSlab.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+          heroSlab.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+          heroSlab.style.setProperty("--sx", `${(nx * 100).toFixed(1)}%`);
+          heroSlab.style.setProperty("--sy", `${(ny * 100).toFixed(1)}%`);
+        });
+      });
+
+      heroStage.addEventListener("pointerleave", () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        heroSlab.style.setProperty("--ry", "-7deg");
+        heroSlab.style.setProperty("--rx", "3.5deg");
+        heroSlab.style.setProperty("--sx", "35%");
+        heroSlab.style.setProperty("--sy", "25%");
+      });
+    }
 
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
