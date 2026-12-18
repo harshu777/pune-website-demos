@@ -282,7 +282,7 @@ body {
 /* B. Hero Section */
 .hero-section {
   position: relative;
-  padding: 28px 0 64px;
+  padding: 20px 0 64px;
   background: var(--bg-hero);
   overflow: hidden;
 }
@@ -290,7 +290,7 @@ body {
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
-  align-items: center;
+  align-items: start;
   gap: 32px;
 }
 
@@ -452,9 +452,9 @@ body {
 .hero-visual {
   position: relative;
   width: 100%;
-  min-height: 490px;
+  min-height: 400px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   perspective: 1200px;
 }
