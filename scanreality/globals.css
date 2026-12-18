@@ -473,6 +473,7 @@ body {
   max-width: 680px;
   height: auto;
   display: block;
+  padding-top: 100px;
   filter: drop-shadow(0 28px 40px rgba(15, 41, 66, 0.16));
   clip-path: polygon(0 0, 100% 0, 100% 90%, 91% 100%, 0 100%);
   z-index: 1;
