@@ -356,10 +356,6 @@ body {
   color: var(--brand-blue);
 }
 
-.hero-title .c-gold {
-  color: var(--accent-gold);
-}
-
 .hero-subtitle {
   font-size: 15.5px;
   color: var(--text-secondary);
