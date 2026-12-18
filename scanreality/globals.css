@@ -3,7 +3,7 @@
 :root {
   /* Backgrounds */
   --bg-page: #f8fafc;
-  --bg-hero: linear-gradient(180deg, #eef1ef 0%, #e6e9e7 52%, #ecefee 100%);
+  --bg-hero: linear-gradient(180deg, #ffffff 0%, #f7f9f8 60%, #f2f5f3 100%);
   --bg-section-alt: #f1f5f9;
   --bg-card: #ffffff;
   --bg-tint: #eef5fb;
@@ -508,6 +508,14 @@ body {
   filter: drop-shadow(0 28px 40px rgba(15, 41, 66, 0.16));
   clip-path: polygon(0 0, 100% 0, 100% 90%, 91% 100%, 0 100%);
   z-index: 1;
+}
+
+/* Video variant: multiply removes the baked-in white background;
+   no clip/shadow so no visible rectangle is cast */
+.hero-diorama-media {
+  mix-blend-mode: multiply;
+  filter: none;
+  clip-path: none;
 }
 
 .hero-connectors {
