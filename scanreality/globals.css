@@ -29,7 +29,7 @@
   --font-serif: 'Playfair Display', Georgia, serif;
 
   /* Header / Editorial */
-  --bg-header: #faf7f2;
+  --bg-header: #ffffff;
   --border-hairline: rgba(194, 142, 70, 0.25);
 
   /* Borders & Shadows */
@@ -171,6 +171,7 @@ body {
   width: auto;
   object-fit: contain;
   margin-bottom: 4px;
+  mix-blend-mode: multiply;
 }
 
 .logo-text {
@@ -933,7 +934,7 @@ body {
 }
 
 .footer-logo-img {
-  height: 54px;
+  height: 88px;
   width: auto;
   display: block;
   mix-blend-mode: multiply;
