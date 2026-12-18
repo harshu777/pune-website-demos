@@ -282,7 +282,7 @@ body {
 /* B. Hero Section */
 .hero-section {
   position: relative;
-  padding: 48px 0 64px;
+  padding: 28px 0 64px;
   background: var(--bg-hero);
   overflow: hidden;
 }
