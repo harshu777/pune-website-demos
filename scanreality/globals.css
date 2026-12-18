@@ -134,12 +134,12 @@ body {
 }
 
 .nav-item.highlight-link {
-  color: var(--accent-gold);
+  color: var(--brand-blue);
   font-weight: 600;
 }
 
 .nav-item.highlight-link:hover {
-  color: var(--accent-gold-hover);
+  color: var(--brand-blue-dark);
 }
 
 /* Center Branding & Hairline Rule Accents */
@@ -155,7 +155,7 @@ body {
 .hairline-rule {
   height: 1px;
   width: 50px;
-  background: var(--border-hairline);
+  background: var(--brand-blue-border);
 }
 
 .logo-wrapper {
@@ -219,7 +219,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 9px 18px;
-  background: var(--gold-gradient);
+  background: var(--blue-gradient);
   color: #ffffff;
   border: none;
   border-radius: var(--radius-sm);
@@ -228,7 +228,7 @@ body {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(200, 141, 58, 0.3);
+  box-shadow: var(--shadow-btn-blue);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
