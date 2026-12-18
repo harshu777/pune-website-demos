@@ -503,33 +503,7 @@
 
     renderBrief();
 
-    // Subtle 3D interactive tilt on hero diorama
-    const heroVisual = document.getElementById("hero-visual");
-    const dioramaStage = document.getElementById("hero-diorama-stage");
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    if (heroVisual && dioramaStage && !prefersReduced && hasFinePointer) {
-      let rafId = 0;
-      heroVisual.addEventListener("pointermove", (e) => {
-        const rect = heroVisual.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        const ry = (nx - 0.5) * 10;
-        const rx = (0.5 - ny) * 8;
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-          dioramaStage.style.setProperty("--tilt-y", `${ry.toFixed(2)}deg`);
-          dioramaStage.style.setProperty("--tilt-x", `${rx.toFixed(2)}deg`);
-        });
-      });
-
-      heroVisual.addEventListener("pointerleave", () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        dioramaStage.style.setProperty("--tilt-y", "0deg");
-        dioramaStage.style.setProperty("--tilt-x", "0deg");
-      });
-    }
+    // Hero diorama: hover tilt disabled (static display).
   </script>
 </body>
 </html>
