@@ -3,7 +3,7 @@
 :root {
   /* Backgrounds */
   --bg-page: #f8fafc;
-  --bg-hero: linear-gradient(180deg, #d6dfe2 0%, #e7ecee 52%, #dde6e8 100%);
+  --bg-hero: linear-gradient(180deg, #eef1ef 0%, #e6e9e7 52%, #ecefee 100%);
   --bg-section-alt: #f1f5f9;
   --bg-card: #ffffff;
   --bg-tint: #eef5fb;
