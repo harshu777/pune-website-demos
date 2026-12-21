@@ -1,0 +1,22 @@
+[
+ {
+  "shape": "Letter",
+  "theme": "garden",
+  "axes": "light/roman-serif/chromatic-green",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "index columns",
+  "imagery": "the clinic portraits and treatment photographs",
+  "photos": [],
+  "entry": "https://harshu777.github.io/pune-website-demos/drgentle/",
+  "fingerprint": "ledge-photo/services-switcher/team-index/statement/finding/close",
+  "sections": "Hero, Booking bar, Services switcher, Treatment photo, Dentist index, Statement, Finding us, Close band, Footer",
+  "signature": "Dr. Shweta portrait at full bleed with booking at its base",
+  "waived": [
+   "47b"
+  ],
+  "prompt": "Dr. Gentle Dental clinic website from their insecure existing site",
+  "date": "2026-12-21",
+  "mode": "build"
+ }
+]
