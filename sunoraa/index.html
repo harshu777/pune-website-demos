@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunoraa — Luxury Hotel &amp; Spa, Mussoorie</title>
+  <meta
+    name="description"
+    content="Sunoraa is a slow-living mountain sanctuary in Mussoorie, Uttarakhand. Join the early-access opening list for previews and updates."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Minimal Translucent Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">Sunoraa</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#introduction">Sanctuary</a>
+        <a href="#moods">Moods</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#experience">Experience</a>
+        <a href="#location">Location</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-header" href="#opening-list">Opening List</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#introduction">Sanctuary</a>
+        <a href="#moods">Moods</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#experience">Experience</a>
+        <a href="#location">Location</a>
+        <a href="#opening-list">Join the opening list</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <div id="footerMount"></div>
+
+  <!-- CDN Libraries: GSAP, ScrollTrigger, Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
