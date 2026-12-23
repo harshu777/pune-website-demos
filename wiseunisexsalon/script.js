@@ -48,54 +48,88 @@ function initWebGL() {
   rimLight.position.set(-4, -2, 3);
   scene.add(rimLight);
 
-  // High-segment organic torus knot sculpted with custom vertex shader wave undulation
-  const geometry = new THREE.TorusKnotGeometry(1.18, 0.34, 220, 48, 2, 3);
+  // Flowing 3D Silk Hair Strands Sculpture tailored to "Artistry in Every Strand"
+  const strandsGroup = new THREE.Group();
   const shaderUniforms = { uTime: { value: 0 }, uScroll: { value: 0 } };
 
-  const material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#181614"),
-    metalness: 0.92,
-    roughness: 0.14,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    iridescence: 1.0,
-    iridescenceIOR: 1.38,
-    iridescenceThicknessRange: [140, 520],
-    sheen: 0.65,
-    sheenColor: new THREE.Color("#c5a880"),
+  const strandPalette = [
+    new THREE.Color("#161413"), // Glossy obsidian hair silk
+    new THREE.Color("#c5a880"), // Brushed champagne gold highlight
+    new THREE.Color("#3b2c20"), // Warm espresso brunette sheen
+    new THREE.Color("#8f724d"), // Caramel bronze dimension
+  ];
+
+  const materials = strandPalette.map((col, idx) => {
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: col,
+      metalness: idx === 1 ? 0.92 : 0.82,
+      roughness: idx === 1 ? 0.16 : 0.18,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.08,
+      iridescence: 0.85,
+      iridescenceIOR: 1.35,
+      iridescenceThicknessRange: [120, 440],
+      sheen: 0.7,
+      sheenColor: new THREE.Color("#dcc39e"),
+    });
+
+    // Inject organic hair-wave ripple shader (uTime breeze + uScroll parting)
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = shaderUniforms.uTime;
+      shader.uniforms.uScroll = shaderUniforms.uScroll;
+      shader.vertexShader =
+        `
+        uniform float uTime;
+        uniform float uScroll;
+        ` +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `
+          #include <begin_vertex>
+          float phase = position.y * 1.15 - uTime * 1.25 + position.x * 0.9;
+          float rippleX = sin(phase) * 0.14;
+          float rippleZ = cos(phase * 0.85) * 0.11;
+          float scrollSpread = uScroll * 0.45 * sign(position.x + 0.001);
+          transformed.x += rippleX + scrollSpread;
+          transformed.z += rippleZ;
+          `
+        );
+    };
+    return mat;
   });
 
-  // Inject organic fluid vertex displacement directly into MeshPhysicalMaterial
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.uTime = shaderUniforms.uTime;
-    shader.uniforms.uScroll = shaderUniforms.uScroll;
+  const strandCount = 22;
+  for (let i = 0; i < strandCount; i++) {
+    const t = i / (strandCount - 1) - 0.5; // -0.5 .. +0.5 across the lock
+    const points = [];
+    const segs = 7;
+    for (let s = 0; s <= segs; s++) {
+      const v = s / segs; // 0 (top) .. 1 (bottom)
+      const y = 2.8 - v * 5.6;
+      // Graceful S-curve sweep like brushed, layered hair ribbons
+      const x =
+        t * 2.1 * (0.45 + Math.sin(v * Math.PI) * 0.65) +
+        Math.sin(v * Math.PI * 1.6 + t * 2.4) * 0.55;
+      const z =
+        Math.cos(v * Math.PI * 1.5 + t * 3.1) * 0.48 +
+        Math.sin(t * 5.0) * 0.25;
+      points.push(new THREE.Vector3(x, y, z));
+    }
+    const curve = new THREE.CatmullRomCurve3(points);
+    const radius = 0.024 + (1 - Math.abs(t) * 1.4) * 0.024;
+    const geom = new THREE.TubeGeometry(curve, 80, Math.max(0.018, radius), 12, false);
+    const mesh = new THREE.Mesh(geom, materials[i % materials.length]);
+    strandsGroup.add(mesh);
+  }
 
-    shader.vertexShader =
-      `
-      uniform float uTime;
-      uniform float uScroll;
-      ` +
-      shader.vertexShader.replace(
-        "#include <begin_vertex>",
-        `
-        #include <begin_vertex>
-        float waveA = sin(position.x * 2.2 + uTime * 1.1) * cos(position.y * 2.0 + uTime * 0.9);
-        float waveB = sin(position.z * 2.8 - uTime * 0.8 + uScroll * 3.14);
-        float disp = (waveA * 0.065) + (waveB * 0.045);
-        transformed += normal * disp;
-        `
-      );
-  };
-
-  const sculpture = new THREE.Mesh(geometry, material);
   const positionSculpture = () => {
     const isDesktop = window.innerWidth > 900;
-    sculpture.position.set(isDesktop ? 1.48 : 0.2, isDesktop ? 0.12 : 1.05, isDesktop ? 0 : -0.4);
-    const s = isDesktop ? 0.9 : 0.86;
-    sculpture.scale.setScalar(s);
+    strandsGroup.position.set(isDesktop ? 1.45 : 0.15, isDesktop ? 0.0 : 0.75, isDesktop ? 0 : -0.4);
+    const s = isDesktop ? 1.0 : 0.85;
+    strandsGroup.scale.setScalar(s);
   };
   positionSculpture();
-  scene.add(sculpture);
+  scene.add(strandsGroup);
 
   const mouse = { targetX: 0, targetY: 0, currentX: 0, currentY: 0 };
   if (!isTouchDevice) {
@@ -129,11 +163,12 @@ function initWebGL() {
     mouse.currentX += (mouse.targetX - mouse.currentX) * 0.05;
     mouse.currentY += (mouse.targetY - mouse.currentY) * 0.05;
 
-    // Gentle idle spin + mouse tilt + scroll morph
-    sculpture.rotation.y = elapsed * 0.14 + mouse.currentX * 0.45 + state.scrollProgress * 2.2;
-    sculpture.rotation.x = Math.sin(elapsed * 0.25) * 0.22 + mouse.currentY * 0.3 + state.scrollProgress * 0.8;
-    const baseY = window.innerWidth > 900 ? 0.12 : 1.05;
-    sculpture.position.y = baseY - state.scrollProgress * 0.85;
+    // Gentle breeze sway + mouse tilt + graceful scroll rotation
+    strandsGroup.rotation.y = Math.sin(elapsed * 0.28) * 0.18 + mouse.currentX * 0.42 + state.scrollProgress * 1.4;
+    strandsGroup.rotation.x = Math.cos(elapsed * 0.22) * 0.08 + mouse.currentY * 0.22;
+    strandsGroup.rotation.z = -0.14 + Math.sin(elapsed * 0.18) * 0.04;
+    const baseY = window.innerWidth > 900 ? 0.0 : 0.75;
+    strandsGroup.position.y = baseY - state.scrollProgress * 0.9;
 
     renderer.render(scene, camera);
     requestAnimationFrame(renderFrame);
