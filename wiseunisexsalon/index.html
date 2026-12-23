@@ -3,629 +3,614 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wise Unisex Salon | Paud Road, Kothrud, Pune</title>
+  <title>Wise Salon — Luxury Unisex Hair &amp; Beauty Studio | Kothrud, Pune</title>
   <meta
     name="description"
-    content="Wise Unisex Salon at Shop No. 9, next to Ganesh Bhel, Paud Road, Kothrud, Pune. Rated 4.9 stars across 792 reviews. Open daily 8:00 AM to 11:00 PM for haircuts, beard styling, keratin, cysteine, highlights, facials, and bridal makeup."
+    content="Wise Salon is a quiet-luxury unisex hair and beauty studio in Kothrud, Pune. Precision cuts, dimensional balayage, scalp alchemy, beard sculpting, and editorial styling."
   />
+
+  <!-- Google Fonts: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (geometric UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body id="top">
-  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Header -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Import Map for Three.js r170 ES Modules (no build step required) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <!-- Subtle SVG Film Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (disabled automatically on touch devices) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Minimalist Percentage Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-panel preloader-panel--top"></div>
+    <div class="preloader-panel preloader-panel--bottom"></div>
+    <div class="preloader-content">
+      <p class="preloader-brand">WISE SALON · KOTHRUD</p>
+      <p class="preloader-count" id="preloaderCount">00%</p>
+    </div>
+  </div>
+
+  <!-- Fixed Ambient & Hero Three.js WebGL Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Editorial Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Wise Unisex Salon, Kothrud Pune — home">
-        <span class="brand-emblem" aria-hidden="true">
-          <!-- Split Crimson & Emerald W Monogram matching storefront sign -->
-          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="40" height="40" rx="10" fill="#121113" stroke="#C99A49" stroke-width="1.5" />
-            <path d="M9 13L15.5 31L22 17" stroke="#E01B3C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M22 17L28.5 31L35 13" stroke="#15C267" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">WISE</span>
-          <span class="brand-sub">UNISEX SALON · KOTHRUD</span>
-        </span>
+      <a class="brand" href="#hero" data-cursor="Home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-wordmark">WISE SALON</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#transformations">Transformations</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#services">Services</a>
-        <a href="#space">Gallery</a>
-        <a href="#contact">Visit Us</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#philosophy" data-cursor="View">Philosophy</a>
+        <a href="#services" data-cursor="View">Menu</a>
+        <a href="#lookbook" data-cursor="Explore">Lookbook</a>
+        <a href="#visit" data-cursor="Visit">Studio</a>
       </nav>
 
-      <div class="header-actions">
-        <a class="header-phone" href="tel:+917798928180">Call: +91 77989 28180</a>
-        <a
-          class="btn btn-crimson btn-sm"
-          href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%20(Kothrud)%2C%20I%20would%20like%20to%20book%20an%20appointment."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Book Appointment
-        </a>
+      <div class="header-right">
+        <a class="header-tel" href="tel:+917798928180" data-cursor="Call">+91 77989 28180</a>
+        <button class="btn-outline-gold" type="button" data-open-booking data-magnetic data-cursor="Reserve">
+          <span>Book Now</span>
+        </button>
         <button
-          class="menu-toggle"
+          class="nav-burger"
           type="button"
-          id="menuToggle"
+          id="navBurger"
           aria-expanded="false"
-          aria-controls="mobileDrawer"
-          aria-label="Open navigation menu"
+          aria-controls="mobileMenu"
+          aria-label="Toggle menu"
         >
-          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
+          <span></span>
+          <span></span>
         </button>
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <nav class="mobile-nav" aria-label="Mobile primary navigation">
-        <a href="#transformations">Transformations</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#services">Services</a>
-        <a href="#space">Gallery</a>
-        <a href="#contact">Visit Us</a>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#services">Services Menu</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#visit">Visit Studio</a>
       </nav>
-      <div class="mobile-drawer-footer">
-        <a class="mobile-phone" href="tel:+917798928180">Call: +91 77989 28180</a>
-        <a
-          class="btn btn-crimson"
-          href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%20(Kothrud)%2C%20I%20would%20like%20to%20book%20an%20appointment."
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Book on WhatsApp
-        </a>
+      <div class="mobile-menu-foot">
+        <a href="tel:+917798928180">+91 77989 28180</a>
+        <button class="btn-gold-fill" type="button" data-open-booking>Book Experience</button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- Multi-Layer Parallax Hero Stage -->
-    <section class="hero-stage" aria-labelledby="hero-heading">
-      <div class="hero-bg-wrap" aria-hidden="true">
-        <img
-          class="hero-bg-img"
-          src="assets/images/hero-interior.jpg"
-          alt=""
-          width="1400"
-          height="1050"
-          data-parallax="0.28"
-          fetchpriority="high"
-        />
-        <div class="hero-scrim"></div>
-      </div>
+    <!-- 1. Hero Section (Over Fixed Three.js Sculpture) -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <div class="hero-kicker-row">
+          <span class="hairline-pill">Kothrud, Pune · Paud Road</span>
+          <span class="hero-meta-note">4.9 ★ · 792 Google Reviews</span>
+        </div>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-rating-pill">
-            <span class="star-dot" aria-hidden="true">★</span>
-            <span>4.9 Rated · 792 Google Reviews · Paud Road, Kothrud</span>
-          </div>
-          <h1 id="hero-heading">Sharp cuts. Honest pricing. Open till 11 PM.</h1>
-          <p class="hero-lead">
-            Unisex hair styling, keratin smoothing, global highlights, facials, and bridal prep at
-            Shop No. 9, Right Bhusari Colony—with clear chair-side quotes before we begin.
+        <h1 class="hero-title" aria-label="Artistry in Every Strand">
+          <span class="line-mask"><span class="line-inner">Artistry</span></span>
+          <span class="line-mask"><span class="line-inner">in Every</span></span>
+          <span class="line-mask"><span class="line-inner is-italic">Strand</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-sub">
+            An architectural unisex hair and beauty sanctuary where unhurried consultations,
+            studio-grade colour, and precision tailoring come together daily from 8 AM to 11 PM.
           </p>
 
-          <div class="hero-cta">
-            <a
-              class="btn btn-crimson"
-              href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%20(Kothrud)%2C%20I%20would%20like%20to%20book%20an%20appointment."
-              target="_blank"
-              rel="noopener noreferrer"
+          <div class="hero-actions">
+            <button
+              class="btn-gold-fill"
+              type="button"
+              data-open-booking
+              data-magnetic
+              data-cursor="Book"
             >
-              Book on WhatsApp
+              <span>Book Experience</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="13 6 19 12 13 18" />
+              </svg>
+            </button>
+            <a class="hero-scroll-link" href="#philosophy" data-cursor="Scroll">
+              Scroll to explore
             </a>
-            <a class="btn btn-glass" href="#services">Explore Services</a>
-          </div>
-
-          <div class="hero-meta">
-            <span>Mon–Sun · 8:00 AM – 11:00 PM</span>
-            <span>Next to Ganesh Bhel, Paud Rd</span>
-            <span>Men, Women &amp; Bridal</span>
-          </div>
-        </div>
-
-        <!-- Foreground Counter-Parallax Transformation Card -->
-        <div class="hero-foreground-card" data-parallax="-0.14">
-          <div class="fg-photo">
-            <img
-              src="assets/images/transform-layers.jpg"
-              alt="Layered wavy haircut and caramel tones styled inside Wise Unisex Salon, Kothrud"
-              width="900"
-              height="1200"
-            />
-          </div>
-          <div class="fg-caption">
-            <div class="fg-sign-thumb">
-              <img src="assets/images/storefront-sign.jpg" alt="Wise Unisex Salon storefront in Kothrud" width="120" height="160" />
-            </div>
-            <div>
-              <p class="fg-kicker">Paud Road · Kothrud</p>
-              <p class="fg-title">Styled at Wise Salon</p>
-              <p class="fg-sub">Walk-ins &amp; scheduled slots daily</p>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quick Facts Strip -->
-    <section class="facts-strip" aria-label="Salon highlights">
-      <div class="container facts-grid">
-        <div class="fact-item">
-          <span class="fact-val">4.9 ★</span>
-          <span class="fact-label">792 verified Google reviews</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-val">8 AM – 11 PM</span>
-          <span class="fact-label">Open every day of the week</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-val">Paud Road</span>
-          <span class="fact-label">Shop 9, next to Ganesh Bhel</span>
-        </div>
-        <div class="fact-item">
-          <span class="fact-val"><a href="tel:+917798928180">+91 77989 28180</a></span>
-          <span class="fact-label">Direct call &amp; WhatsApp desk</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sticky Split Parallax Transformation Showcase -->
-    <section class="section section-obsidian" id="transformations" aria-labelledby="trans-heading">
-      <div class="container split-parallax-grid">
-        <div class="sticky-col">
-          <p class="kicker kicker-gold">Craft &amp; Results</p>
-          <h2 id="trans-heading">Real transformations from our Kothrud chairs.</h2>
-          <p class="sticky-lead">
-            Clients keep coming back for attentive consultations that never rush—whether it is beard shaping
-            with senior stylist <strong>Mehtab Malik</strong> or a full keratin and highlight makeover.
+    <!-- 2. Philosophy & Multi-Layer Parallax Gallery (Warm Alabaster High-Contrast Section) -->
+    <section class="section section-alabaster" id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="container philosophy-grid">
+        <div class="philosophy-copy">
+          <p class="eyebrow-dark">01 / Studio Philosophy</p>
+          <h2 id="philosophy-heading">
+            Quiet precision,<br />
+            <em>never rushed.</em>
+          </h2>
+          <p class="lead-dark">
+            Situated along Paud Road in Right Bhusari Colony, Wise Salon was shaped around a
+            simple discipline: listen closely before a single scissor or brush moves.
+          </p>
+          <p class="body-dark">
+            Led in styling and beard architecture by senior craftsman <strong>Mehtab Malik</strong>,
+            every session begins with hair-texture mapping and a transparent, chair-side quote—no
+            surprises at checkout.
           </p>
 
-          <div class="promise-box">
-            <p class="promise-title">Upfront Chair-Side Quote</p>
-            <p class="promise-copy">
-              We confirm hair length, selected products (Schwarzkopf Igora, L’Oréal), and total pricing clearly before starting any treatment.
-            </p>
-          </div>
-
-          <div class="storefront-badge-card">
-            <img src="assets/images/storefront-sign.jpg" alt="Wise Unisex Salon black and red storefront signboard" width="320" height="420" loading="lazy" />
+          <dl class="studio-metrics">
             <div>
-              <p class="sb-kicker">Easy to Spot</p>
-              <p class="sb-title">Look for the red &amp; emerald WISE sign</p>
-              <p class="sb-sub">Right Bhusari Colony, next to Ganesh Bhel, Kothrud</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="scroll-panels">
-          <article class="parallax-panel">
-            <div class="panel-frame">
-              <img
-                src="assets/images/transform-layers.jpg"
-                alt="Precision layered haircut with soft waves styled at Wise Unisex Salon"
-                width="1000"
-                height="1333"
-                data-parallax-img
-                loading="lazy"
-              />
-            </div>
-            <div class="panel-text">
-              <span class="panel-tag">Haircuts &amp; Volume</span>
-              <h3>Precision Layers &amp; Blow-Dry</h3>
-              <p>Customised shaping for easy daily styling, paired with smooth blow-dry finishing.</p>
-            </div>
-          </article>
-
-          <article class="parallax-panel">
-            <div class="panel-frame">
-              <img
-                src="assets/images/transform-highlights.jpg"
-                alt="Sleek highlighted and smoothed hair photographed against Wise Salon gold geometric wall"
-                width="1000"
-                height="1333"
-                data-parallax-img
-                loading="lazy"
-              />
-            </div>
-            <div class="panel-text">
-              <span class="panel-tag">Color &amp; Smoothing</span>
-              <h3>Global Highlights &amp; Keratin Finish</h3>
-              <p>Dimensional streaks, balayage, and frizz-taming keratin or cysteine care with mirror shine.</p>
-            </div>
-          </article>
-
-          <article class="parallax-panel">
-            <div class="panel-frame">
-              <img
-                src="assets/images/wash-color-bar.jpg"
-                alt="Professional Schwarzkopf and L'Oreal hair care shelf and ceramic wash station"
-                width="1000"
-                height="1333"
-                data-parallax-img
-                loading="lazy"
-              />
-            </div>
-            <div class="panel-text">
-              <span class="panel-tag">Color &amp; Spa Bar</span>
-              <h3>Studio Formulations &amp; Scalp Spa</h3>
-              <p>Genuine studio colour tubes, nourishing hair spas, and dedicated wash chairs.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Art-Deco Counter-Drift Parallax Reviews Band -->
-    <section class="section section-deco" id="reviews" aria-labelledby="reviews-heading">
-      <div class="container reviews-head">
-        <div>
-          <p class="kicker kicker-gold">792 Reviews · 4.9★ on Google</p>
-          <h2 id="reviews-heading">Why Kothrud regulars trust Wise Salon.</h2>
-        </div>
-        <a
-          class="btn btn-gold-outline btn-sm"
-          href="https://maps.google.com/?cid=4609120322129357321"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read All 792 Google Reviews
-        </a>
-      </div>
-
-      <div class="reviews-tracks" aria-label="Verified Google customer reviews">
-        <div class="review-track" data-parallax-x="-72">
-          <blockquote class="deco-review">
-            <p>“Visited this salon and honestly had a really good experience. The staff is polite and actually listens to what you want instead of rushing. The place is clean and well-maintained.”</p>
-            <footer>Akash Hade · 5★ Google Review</footer>
-          </blockquote>
-          <blockquote class="deco-review">
-            <p>“I had 1.5 years of wonderful experience at Wise Hair Salon! The staff is extremely professional, friendly, and attentive to details.”</p>
-            <footer>Akash Narkhede · 5★ Google Review</footer>
-          </blockquote>
-        </div>
-
-        <div class="review-track" data-parallax-x="72">
-          <blockquote class="deco-review">
-            <p>“Mehtab bhai is good person, always gives discount to me. He seems to be very experienced in haircut and beard styling.”</p>
-            <footer>Udit Tiwari · 5★ Google Review</footer>
-          </blockquote>
-          <blockquote class="deco-review">
-            <p>“It is quite good, well maintained and mainly Mehtab Malik the barber is experienced person for this field.”</p>
-            <footer>Omega Ocean Records · 5★ Google Review</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- Clean Alabaster Interactive Services Section -->
-    <section class="section section-alabaster" id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="services-head-row">
-          <div>
-            <p class="kicker">Menu &amp; Care</p>
-            <h2 id="services-heading">Complete unisex hair, skin, and bridal grooming.</h2>
-            <p class="services-sub">
-              Explore our full range for men and women. Message us on WhatsApp for hair-length pricing or current packages.
-            </p>
-          </div>
-          <a
-            class="btn btn-crimson btn-sm"
-            href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%2C%20please%20share%20your%20service%20rates%20and%20offers."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ask Rates on WhatsApp
-          </a>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter services">
-          <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Services</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="hair">Men &amp; Women Cuts</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="treatments">Keratin &amp; Color</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="skin">Skin &amp; Facials</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="bridal">Bridal &amp; Nails</button>
-        </div>
-
-        <div class="menu-cards" id="serviceCards">
-          <article class="menu-card" data-category="hair">
-            <span class="mc-cat">Men &amp; Women Cuts</span>
-            <h3>Trendy Haircuts &amp; Blow-Dry</h3>
-            <p>Layered cuts, fades, texturizing, curling, and event blow-dries tailored to face shape.</p>
-          </article>
-
-          <article class="menu-card" data-category="hair">
-            <span class="mc-cat">Men &amp; Women Cuts</span>
-            <h3>Beard Shaping &amp; Grooming</h3>
-            <p>Clean beard line-ups, precision trimming, and traditional or modern shaves with Mehtab Malik &amp; team.</p>
-          </article>
-
-          <article class="menu-card" data-category="treatments">
-            <span class="mc-cat">Keratin &amp; Color</span>
-            <h3>Keratin &amp; Cysteine Smoothing</h3>
-            <p>Long-lasting frizz control, straightening, and deep-conditioning hair spas for soft shine.</p>
-          </article>
-
-          <article class="menu-card" data-category="treatments">
-            <span class="mc-cat">Keratin &amp; Color</span>
-            <h3>Highlights, Balayage &amp; Global Color</h3>
-            <p>Lowlights, dimensional highlights, root touch-ups, and extensions blended seamlessly.</p>
-          </article>
-
-          <article class="menu-card" data-category="skin">
-            <span class="mc-cat">Skin &amp; Facials</span>
-            <h3>Cocoa, Anti-Acne &amp; Peel Facials</h3>
-            <p>Radiance cocoa facials, anti-acne care, vital peels, and gentle chemical peel treatments.</p>
-          </article>
-
-          <article class="menu-card" data-category="skin">
-            <span class="mc-cat">Skin &amp; Facials</span>
-            <h3>D-Tan, Threading &amp; Waxing</h3>
-            <p>De-tan packs, face bleach, clean brow threading, and hygienic waxing services.</p>
-          </article>
-
-          <article class="menu-card" data-category="bridal">
-            <span class="mc-cat">Bridal &amp; Nails</span>
-            <h3>Manicures &amp; Pedicures</h3>
-            <p>Clean nail grooming, hand &amp; foot relaxation, and polished finishes.</p>
-          </article>
-
-          <article class="menu-card" data-category="bridal">
-            <span class="mc-cat">Bridal &amp; Nails</span>
-            <h3>Party &amp; Bridal Makeup</h3>
-            <p>Basic party looks, event hairstyling, and coordinated bridal makeup packages.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Studio Space Lightbox Gallery -->
-    <section class="section section-obsidian" id="space" aria-labelledby="space-heading">
-      <div class="container">
-        <div class="space-head">
-          <div>
-            <p class="kicker kicker-gold">Inside Wise Salon</p>
-            <h2 id="space-heading">Clean stations, bright mirrors, welcoming vibe.</h2>
-          </div>
-          <p class="space-note">Tap any photograph to view full size.</p>
-        </div>
-
-        <div class="space-grid">
-          <button class="space-tile space-tile--wide" type="button" data-lightbox-src="assets/images/lounge-reception.jpg" data-lightbox-alt="Wise Unisex Salon reception, tan tufted seating, and Art-Deco lounge wall">
-            <img src="assets/images/lounge-reception.jpg" alt="Wise Unisex Salon reception and lounge area" loading="lazy" />
-          </button>
-          <button class="space-tile" type="button" data-lightbox-src="assets/images/chairs-row.jpg" data-lightbox-alt="Black hydraulic styling chairs and illuminated oak mirror stations">
-            <img src="assets/images/chairs-row.jpg" alt="Black styling chairs and illuminated oak mirrors" loading="lazy" />
-          </button>
-          <button class="space-tile" type="button" data-lightbox-src="assets/images/studio-teal.jpg" data-lightbox-alt="Backlit oval mirror vanity stations inside Wise Unisex Salon">
-            <img src="assets/images/studio-teal.jpg" alt="Oval backlit mirror styling stations" loading="lazy" />
-          </button>
-          <button class="space-tile" type="button" data-lightbox-src="assets/images/storefront-sign.jpg" data-lightbox-alt="Wise Unisex Salon storefront on Paud Road, Kothrud">
-            <img src="assets/images/storefront-sign.jpg" alt="Wise Unisex Salon exterior signboard" loading="lazy" />
-          </button>
-          <button class="space-tile" type="button" data-lightbox-src="assets/images/wash-color-bar.jpg" data-lightbox-alt="Hair wash chair and studio color shelves">
-            <img src="assets/images/wash-color-bar.jpg" alt="Hair wash station and color shelves" loading="lazy" />
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Visit & Interactive Slot Booking -->
-    <section class="section section-alabaster" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-grid">
-        <div class="contact-col">
-          <p class="kicker">Visit Kothrud Studio</p>
-          <h2 id="contact-heading">Open early at 8 AM, open late till 11 PM.</h2>
-          <p class="services-sub">
-            Right on Paud Road next to Ganesh Bhel. Pick your preferred service and time window below to open a pre-filled WhatsApp booking.
-          </p>
-
-          <dl class="contact-dl">
-            <div>
-              <dt>Address</dt>
-              <dd>Shop No. 9, Next to Ganesh Bhel, Paud Road, Right Bhusari Colony, Kothrud, Pune 411038</dd>
+              <dt>4.9 ★</dt>
+              <dd>Across 792 Google reviews</dd>
             </div>
             <div>
-              <dt>Phone &amp; WhatsApp</dt>
-              <dd><a href="tel:+917798928180">+91 77989 28180</a></dd>
+              <dt>08:00 – 23:00</dt>
+              <dd>Open all 7 days</dd>
             </div>
             <div>
-              <dt>Salon Hours</dt>
-              <dd>Monday – Sunday: 8:00 AM – 11:00 PM</dd>
+              <dt>Unisex</dt>
+              <dd>Hair, beard, skin &amp; bridal</dd>
             </div>
           </dl>
+        </div>
 
-          <form class="booking-card" id="bookingForm" novalidate>
-            <h3>Request Your Chair Slot</h3>
-            <p class="booking-sub">Sends your selected service, stylist preference, and time directly on WhatsApp.</p>
+        <!-- Multi-speed GSAP Parallax Frames -->
+        <div class="parallax-collage">
+          <figure class="collage-frame collage-frame--main" data-parallax-speed="-12">
+            <img
+              src="assets/images/hero-interior.jpg"
+              alt="Warm oak styling stations and illuminated mirrors inside Wise Salon"
+              width="1200"
+              height="900"
+              loading="lazy"
+            />
+          </figure>
 
-            <div class="form-row-2">
-              <div class="field">
-                <label for="clientName">Your Name</label>
-                <input id="clientName" name="clientName" type="text" autocomplete="name" placeholder="e.g. Rohan Joshi" required />
-              </div>
-              <div class="field">
-                <label for="serviceSelect">Service</label>
-                <select id="serviceSelect" name="service">
-                  <option value="Haircut & Styling">Haircut &amp; Styling</option>
-                  <option value="Haircut & Beard Styling">Haircut &amp; Beard Styling</option>
-                  <option value="Keratin / Cysteine Smoothing">Keratin / Cysteine Smoothing</option>
-                  <option value="Highlights / Hair Color">Highlights / Hair Color</option>
-                  <option value="Facial / D-Tan Treatment">Facial / D-Tan Treatment</option>
-                  <option value="Hair Spa / Manicure & Pedicure">Hair Spa / Manicure &amp; Pedicure</option>
-                  <option value="Party / Bridal Makeup">Party / Bridal Makeup</option>
-                </select>
-              </div>
+          <figure class="collage-frame collage-frame--float-top" data-parallax-speed="16">
+            <img
+              src="assets/images/transform-layers.jpg"
+              alt="Precision layered hair cut and soft natural wave finishing"
+              width="900"
+              height="1200"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="collage-frame collage-frame--float-bottom" data-parallax-speed="-18">
+            <img
+              src="assets/images/wash-color-bar.jpg"
+              alt="Studio color formulations and ceramic wash station"
+              width="900"
+              height="1200"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Services Menu with Cursor-Following Floating Image Preview -->
+    <section class="section section-obsidian" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="services-header">
+          <div>
+            <p class="eyebrow-gold">02 / Curated Menu</p>
+            <h2 id="services-heading">Tailored services for every texture.</h2>
+          </div>
+          <p class="services-note">
+            Hover any discipline to preview the studio craft; select to reserve your chair.
+          </p>
+        </div>
+
+        <ul class="service-list" id="serviceList">
+          <li
+            class="service-row"
+            data-service="Precision Cut"
+            data-preview="assets/images/transform-layers.jpg"
+            data-cursor="Reserve"
+            tabindex="0"
+          >
+            <span class="sr-index">01</span>
+            <div class="sr-main">
+              <h3>Precision Cut</h3>
+              <p>Architectural wet &amp; dry shaping, texture mapping, and signature blow-dry.</p>
             </div>
+            <span class="sr-meta">45 min</span>
+            <span class="sr-price">₹800</span>
+            <button class="sr-cta" type="button" data-book-service="Precision Cut">Book Now</button>
+          </li>
 
-            <div class="form-row-2">
-              <div class="field">
-                <label for="stylistSelect">Stylist Preference</label>
-                <select id="stylistSelect" name="stylist">
-                  <option value="First Available Stylist">First Available Stylist</option>
-                  <option value="Mehtab Malik">Mehtab Malik (Hair &amp; Beard)</option>
-                  <option value="Senior Hair / Color Specialist">Senior Hair &amp; Color Specialist</option>
-                  <option value="Skin & Bridal Specialist">Skin &amp; Bridal Specialist</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="timeSlot">Preferred Window</label>
-                <select id="timeSlot" name="timeSlot">
-                  <option value="Early Morning (8:00 AM – 11:00 AM)">Early Morning (8:00 AM – 11:00 AM)</option>
-                  <option value="Midday (11:00 AM – 3:00 PM)">Midday (11:00 AM – 3:00 PM)</option>
-                  <option value="Evening (3:00 PM – 7:00 PM)">Evening (3:00 PM – 7:00 PM)</option>
-                  <option value="Late Evening (7:00 PM – 11:00 PM)">Late Evening (7:00 PM – 11:00 PM)</option>
-                </select>
-              </div>
+          <li
+            class="service-row"
+            data-service="Dimensional Balayage"
+            data-preview="assets/images/transform-highlights.jpg"
+            data-cursor="Reserve"
+            tabindex="0"
+          >
+            <span class="sr-index">02</span>
+            <div class="sr-main">
+              <h3>Dimensional Balayage</h3>
+              <p>Hand-painted ribbons, global toning, and Schwarzkopf studio glossing.</p>
             </div>
+            <span class="sr-meta">150 min</span>
+            <span class="sr-price">₹4,500</span>
+            <button class="sr-cta" type="button" data-book-service="Dimensional Balayage">Book Now</button>
+          </li>
 
-            <div class="form-row-1">
-              <div class="field">
-                <label for="visitDate">Preferred Day</label>
-                <input id="visitDate" name="visitDate" type="date" />
-              </div>
+          <li
+            class="service-row"
+            data-service="Scalp Alchemy"
+            data-preview="assets/images/wash-color-bar.jpg"
+            data-cursor="Reserve"
+            tabindex="0"
+          >
+            <span class="sr-index">03</span>
+            <div class="sr-main">
+              <h3>Scalp Alchemy</h3>
+              <p>Deep keratin &amp; cysteine smoothing ritual paired with therapeutic scalp spa.</p>
             </div>
+            <span class="sr-meta">60 min</span>
+            <span class="sr-price">₹1,500</span>
+            <button class="sr-cta" type="button" data-book-service="Scalp Alchemy">Book Now</button>
+          </li>
 
-            <div class="booking-actions">
-              <button class="btn btn-crimson" type="submit">Send Slot Request on WhatsApp</button>
+          <li
+            class="service-row"
+            data-service="Grooming & Beard Sculpt"
+            data-preview="assets/images/chairs-row.jpg"
+            data-cursor="Reserve"
+            tabindex="0"
+          >
+            <span class="sr-index">04</span>
+            <div class="sr-main">
+              <h3>Grooming &amp; Beard Sculpt</h3>
+              <p>Razor-crisp beard line architecture, hot-towel steam, and skin calm with Mehtab Malik.</p>
+            </div>
+            <span class="sr-meta">30 min</span>
+            <span class="sr-price">₹500</span>
+            <button class="sr-cta" type="button" data-book-service="Grooming & Beard Sculpt">Book Now</button>
+          </li>
+
+          <li
+            class="service-row"
+            data-service="Editorial Styling"
+            data-preview="assets/images/lounge-reception.jpg"
+            data-cursor="Reserve"
+            tabindex="0"
+          >
+            <span class="sr-index">05</span>
+            <div class="sr-main">
+              <h3>Editorial Styling</h3>
+              <p>Occasion blowouts, sleek bridal prep, cocoa facials, and manicure artistry.</p>
+            </div>
+            <span class="sr-meta">60 min</span>
+            <span class="sr-price">₹1,200</span>
+            <button class="sr-cta" type="button" data-book-service="Editorial Styling">Book Now</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Floating Preview Image following Cursor on Desktop -->
+      <div class="service-float-preview" id="serviceFloatPreview" aria-hidden="true">
+        <img id="serviceFloatImg" src="assets/images/transform-layers.jpg" alt="" />
+      </div>
+    </section>
+
+    <!-- 4. Pinned Horizontal Scroll Lookbook -->
+    <section class="lookbook-section" id="lookbook" aria-labelledby="lookbook-heading">
+      <div class="lookbook-pin" id="lookbookPin">
+        <div class="container lookbook-top">
+          <div>
+            <p class="eyebrow-gold">03 / Visual Archive</p>
+            <h2 id="lookbook-heading">The Kothrud Lookbook</h2>
+          </div>
+          <p class="lookbook-hint">Scroll to glide through studio work &amp; spaces</p>
+        </div>
+
+        <div class="lookbook-track" id="lookbookTrack">
+          <article class="look-card">
+            <div class="look-frame">
+              <img
+                src="assets/images/transform-layers.jpg"
+                alt="Layered haircut with warm dimension and soft volume"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+            </div>
+            <div class="look-meta">
+              <span>01 · Precision Cut</span>
+              <h3>Soft Layered Silhouette</h3>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-frame">
+              <img
+                src="assets/images/transform-highlights.jpg"
+                alt="Sleek highlighted straight hair against Art-Deco gold backdrop"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+            </div>
+            <div class="look-meta">
+              <span>02 · Dimensional Balayage</span>
+              <h3>Golden Silk Finish</h3>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-frame">
+              <img
+                src="assets/images/lounge-reception.jpg"
+                alt="Wise Salon reception lounge with tufted leather bench and warm lighting"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="look-meta">
+              <span>03 · Sanctuary</span>
+              <h3>Lounge &amp; Consultation Bar</h3>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-frame">
+              <img
+                src="assets/images/chairs-row.jpg"
+                alt="Illuminated oak styling stations and hydraulic chairs"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+            </div>
+            <div class="look-meta">
+              <span>04 · Grooming Floor</span>
+              <h3>Backlit Oak Stations</h3>
+            </div>
+          </article>
+
+          <article class="look-card">
+            <div class="look-frame">
+              <img
+                src="assets/images/studio-teal.jpg"
+                alt="Oval backlit LED mirrors and styling floor"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="look-meta">
+              <span>05 · Studio Wing</span>
+              <h3>Evening Lighting Suite</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Client Testimonials & Studio Visit (Warm Alabaster) -->
+    <section class="section section-alabaster" id="visit" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="reviews-strip">
+          <div class="reviews-intro">
+            <p class="eyebrow-dark">04 / Client Words</p>
+            <h2>4.9 ★ from 792 guests.</h2>
+            <a
+              class="text-link-dark"
+              href="https://maps.google.com/?cid=4609120322129357321"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Maps"
+            >
+              Read verified Google reviews &rarr;
+            </a>
+          </div>
+
+          <div class="quotes-grid">
+            <blockquote class="editorial-quote">
+              <p>“The staff is polite and actually listens to what you want instead of rushing. The place is clean and well-maintained.”</p>
+              <footer>Akash Hade · 5★ Google</footer>
+            </blockquote>
+            <blockquote class="editorial-quote">
+              <p>“1.5 years of wonderful experience at Wise Salon. Extremely professional, friendly, and attentive to details.”</p>
+              <footer>Akash Narkhede · 5★ Google</footer>
+            </blockquote>
+            <blockquote class="editorial-quote">
+              <p>“Mehtab Malik is a very experienced barber—consistently sharp with haircuts and beard styling.”</p>
+              <footer>Udit Tiwari &amp; Omega Records · 5★ Google</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <hr class="alabaster-rule" />
+
+        <div class="visit-grid">
+          <div class="visit-info">
+            <p class="eyebrow-dark">05 / Visit the Studio</p>
+            <h2 id="visit-heading">Paud Road, Kothrud.</h2>
+            <p class="body-dark">
+              Shop No. 9, next to Ganesh Bhel, Right Bhusari Colony, Kothrud, Pune 411038.
+              Open daily from 8:00 AM until 11:00 PM for walk-ins and private bookings.
+            </p>
+
+            <div class="visit-actions">
+              <button class="btn-dark-fill" type="button" data-open-booking data-magnetic data-cursor="Book">
+                <span>Book Now</span>
+              </button>
               <a
-                class="btn btn-outline-dark"
+                class="btn-outline-dark"
                 href="https://maps.google.com/?cid=4609120322129357321"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="Maps"
               >
-                Get Directions
+                Open in Google Maps
               </a>
             </div>
-            <p class="form-feedback" id="bookingFeedback" aria-live="polite"></p>
-          </form>
-        </div>
+          </div>
 
-        <div class="map-col">
-          <div class="map-card">
-            <iframe
-              title="Wise Unisex Salon, Kothrud, Pune on Map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=73.788%2C18.503%2C73.801%2C18.513&amp;layer=mapnik&amp;marker=18.5082223%2C73.7946832"
-              allowfullscreen
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-            <div class="map-overlay">
-              <strong>Wise Unisex Salon · 4.9★ (792)</strong>
-              <span>Shop No. 9, Next to Ganesh Bhel, Paud Road, Right Bhusari Colony, Kothrud</span>
-            </div>
+          <div class="visit-storefront">
+            <figure class="storefront-frame">
+              <img
+                src="assets/images/storefront-sign.jpg"
+                alt="Wise Unisex Salon storefront next to Ganesh Bhel on Paud Road, Kothrud"
+                width="900"
+                height="1200"
+                loading="lazy"
+              />
+              <figcaption>Shop No. 9 · Next to Ganesh Bhel · +91 77989 28180</figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Architectural Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo-row">
-            <span class="brand-emblem brand-emblem--sm" aria-hidden="true">
-              <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="2" width="40" height="40" rx="10" fill="#121113" stroke="#C99A49" stroke-width="1.5" />
-                <path d="M9 13L15.5 31L22 17" stroke="#E01B3C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M22 17L28.5 31L35 13" stroke="#15C267" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <span class="footer-name">Wise Unisex Salon</span>
-          </div>
-          <p>
-            Shop No. 9, next to Ganesh Bhel, Paud Road, Right Bhusari Colony, Kothrud, Pune 411038. Rated 4.9★ across 792 reviews.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#transformations">Transformations</a></li>
-            <li><a href="#reviews">Reviews</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#space">Gallery</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Connect</h4>
-          <ul>
-            <li><a href="tel:+917798928180">+91 77989 28180</a></li>
-            <li>
-              <a
-                href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%20(Kothrud)%2C%20I%20would%20like%20to%20book%20an%20appointment."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp booking
-              </a>
-            </li>
-            <li>
-              <a href="https://maps.google.com/?cid=4609120322129357321" target="_blank" rel="noopener noreferrer">
-                Google Maps &amp; Reviews
-              </a>
-            </li>
-          </ul>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-wordmark">WISE SALON</span>
+        <p>Quiet luxury unisex hair &amp; beauty studio · Paud Road, Kothrud, Pune 411038</p>
       </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 Wise Unisex Salon, Kothrud, Pune.</p>
-        <p>Open Daily 8:00 AM – 11:00 PM · Paud Road, Right Bhusari Colony</p>
+      <div class="footer-links">
+        <a href="tel:+917798928180">+91 77989 28180</a>
+        <a href="#services">Services</a>
+        <a href="#lookbook">Lookbook</a>
+        <button class="footer-book-link" type="button" data-open-booking>Book Appointment</button>
       </div>
+      <p class="footer-copy">&copy; 2026 Wise Unisex Salon. Open Daily 08:00 – 23:00.</p>
     </div>
   </footer>
 
-  <!-- Sticky Mobile Conversion Bar -->
-  <div class="mobile-sticky-bar" aria-label="Quick booking actions">
-    <a class="msb-btn msb-call" href="tel:+917798928180">Call Now</a>
-    <a
-      class="msb-btn msb-wa"
-      href="https://api.whatsapp.com/send?phone=917798928180&text=Hi%20Wise%20Unisex%20Salon%20(Kothrud)%2C%20I%20would%20like%20to%20book%20an%20appointment."
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Book on WhatsApp
-    </a>
-  </div>
+  <!-- Interactive Slide-Over Booking Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside
+    class="booking-drawer"
+    id="bookingDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow-gold">Private Reservation</p>
+        <h2 id="drawerTitle">Reserve Your Chair</h2>
+      </div>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="Close booking drawer" data-cursor="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
 
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
-    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close photo preview">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="6" y1="6" x2="18" y2="18" />
-        <line x1="18" y1="6" x2="6" y2="18" />
-      </svg>
-    </button>
-    <figure class="lightbox-figure">
-      <img id="lightboxImg" alt="" />
-      <figcaption id="lightboxCaption"></figcaption>
-    </figure>
-  </div>
+    <form class="drawer-form" id="drawerForm" novalidate>
+      <div class="d-field">
+        <label for="dService">Select Discipline</label>
+        <select id="dService" name="service">
+          <option value="Precision Cut">Precision Cut — ₹800</option>
+          <option value="Dimensional Balayage">Dimensional Balayage — ₹4,500</option>
+          <option value="Scalp Alchemy">Scalp Alchemy — ₹1,500</option>
+          <option value="Grooming & Beard Sculpt">Grooming &amp; Beard Sculpt — ₹500</option>
+          <option value="Editorial Styling">Editorial Styling — ₹1,200</option>
+        </select>
+      </div>
 
-  <script src="script.js"></script>
+      <div class="d-field">
+        <label for="dStylist">Stylist Preference</label>
+        <select id="dStylist" name="stylist">
+          <option value="First Available Artist">First Available Artist</option>
+          <option value="Mehtab Malik (Senior Cut & Beard)">Mehtab Malik — Senior Cut &amp; Beard</option>
+          <option value="Color & Balayage Specialist">Color &amp; Balayage Specialist</option>
+          <option value="Skin & Bridal Artist">Skin &amp; Bridal Artist</option>
+        </select>
+      </div>
+
+      <div class="d-row-2">
+        <div class="d-field">
+          <label for="dDate">Preferred Date</label>
+          <input id="dDate" name="date" type="date" required />
+        </div>
+        <div class="d-field">
+          <label for="dTime">Preferred Time</label>
+          <select id="dTime" name="time">
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="11:30 AM">11:30 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:30 PM">04:30 PM</option>
+            <option value="07:00 PM">07:00 PM</option>
+            <option value="09:00 PM">09:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-row-2">
+        <div class="d-field">
+          <label for="dName">Your Name</label>
+          <input id="dName" name="name" type="text" autocomplete="name" placeholder="Full name" required />
+        </div>
+        <div class="d-field">
+          <label for="dPhone">Mobile Number</label>
+          <input id="dPhone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXX XXXXX" required />
+        </div>
+      </div>
+
+      <p class="drawer-error" id="drawerError" aria-live="polite"></p>
+
+      <button class="btn-gold-fill btn-full" type="submit" data-magnetic>Confirm Reservation</button>
+    </form>
+
+    <!-- Instant Confirmation Panel -->
+    <div class="drawer-confirmation" id="drawerConfirmation" hidden>
+      <p class="eyebrow-gold">Slot Prepared</p>
+      <h3>We look forward to welcoming you.</h3>
+      <div class="conf-summary" id="confSummary"></div>
+      <div class="conf-actions">
+        <a class="btn-gold-fill btn-full" id="confWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
+          Send Confirmation on WhatsApp
+        </a>
+        <button class="btn-outline-gold btn-full" type="button" id="confResetBtn">
+          Modify Reservation
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CDN Libraries: GSAP, ScrollTrigger, Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Main WebGL + GSAP Choreography -->
+  <script type="module" src="script.js"></script>
 </body>
 </html>
