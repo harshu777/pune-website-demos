@@ -1,19 +1,20 @@
 :root {
-  --bg-ivory: #fcf9f5;
-  --bg-linen: #f4ece4;
+  --bg-ivory: #fdfbfa;
+  --bg-linen: #f7f1f2;
   --bg-white: #ffffff;
-  --plum: #4a1f2c;
-  --plum-dark: #33131d;
-  --plum-soft: #f5e9ec;
-  --terracotta: #b85d43;
-  --gold: #c89b6e;
-  --ink: #21171a;
-  --ink-muted: #67565b;
-  --border: #e6ddd4;
-  --border-strong: #d5c7ba;
-  --shadow-sm: 0 4px 16px rgba(33, 23, 26, 0.05);
-  --shadow-md: 0 14px 36px rgba(33, 23, 26, 0.08);
-  --shadow-lg: 0 22px 52px rgba(33, 23, 26, 0.12);
+  --plum: #d1132b;
+  --plum-dark: #a60d20;
+  --plum-deep: #241115;
+  --plum-soft: #fcebef;
+  --terracotta: #b51025;
+  --gold: #d99a2b;
+  --ink: #1f1618;
+  --ink-muted: #5e4f53;
+  --border: #eadfe1;
+  --border-strong: #d9c9cc;
+  --shadow-sm: 0 4px 16px rgba(31, 22, 24, 0.05);
+  --shadow-md: 0 14px 36px rgba(31, 22, 24, 0.08);
+  --shadow-lg: 0 22px 52px rgba(31, 22, 24, 0.12);
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -171,7 +172,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 300;
-  background: rgba(252, 249, 245, 0.94);
+  background: rgba(253, 251, 250, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -216,6 +217,11 @@ h4 {
   font-size: 18px;
   font-weight: 600;
   color: var(--ink);
+}
+
+.brand-name strong {
+  color: var(--plum);
+  font-weight: 700;
 }
 
 .brand-loc {
@@ -421,10 +427,11 @@ h4 {
 }
 
 .hero-float-thumb {
-  width: 60px;
-  height: 60px;
+  width: 76px;
+  height: 76px;
   border-radius: 12px;
   overflow: hidden;
+  border: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -945,11 +952,44 @@ h4 {
   background: var(--bg-white);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 24px;
+}
+
+.listings-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+}
+
+.reviews-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.review-quote {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-linen);
+  border: 1px solid var(--border);
+}
+
+.review-quote p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.review-quote footer {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--plum-dark);
 }
 
 .listings-copy h3 {
@@ -1163,8 +1203,8 @@ h4 {
 
 /* Footer */
 .site-footer {
-  background: var(--plum-dark);
-  color: #f3e9eb;
+  background: var(--plum-deep);
+  color: #f5ecee;
   padding: 56px 0 28px;
 }
 
@@ -1368,9 +1408,13 @@ h4 {
 
   .gallery-header,
   .services-footer-strip,
-  .listings-banner {
+  .listings-top {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .reviews-row {
+    grid-template-columns: 1fr;
   }
 
   .hero-float-card {
