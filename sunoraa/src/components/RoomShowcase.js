@@ -36,13 +36,13 @@ export function RoomShowcase(config) {
       <div class="container">
         <div class="rooms-header" data-reveal>
           <p class="eyebrow">ACCOMMODATIONS</p>
-          <h2 id="rooms-heading">Stay close to the view.</h2>
+          <h2 id="rooms-heading" class="masked-reveal" data-masked-reveal>Stay close to the view.</h2>
         </div>
 
         <div class="rooms-layout">
           <div class="rooms-visual">
-            <figure class="room-featured-frame" data-reveal-mask>
-              <img id="roomFeaturedImg" src="${first.image}" alt="${first.alt}" loading="lazy" />
+            <figure class="room-featured-frame spatial-frame" data-reveal-mask data-spatial-stage data-spatial-tilt="2.0">
+              <img id="roomFeaturedImg" data-spatial-shift="6" src="${first.image}" alt="${first.alt}" loading="lazy" />
             </figure>
           </div>
 

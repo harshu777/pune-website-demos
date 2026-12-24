@@ -7,7 +7,7 @@ export function IntroSection() {
         <div class="intro-grid">
           <div class="intro-left" data-reveal>
             <p class="eyebrow">SUNORAA, MUSSOORIE</p>
-            <h2 id="intro-heading">Where the mountains slow everything down.</h2>
+            <h2 id="intro-heading" class="masked-reveal" data-masked-reveal>Where the mountains slow everything down.</h2>
           </div>
 
           <div class="intro-right" data-reveal>

@@ -32,7 +32,7 @@ export function ExperienceSection(config) {
         <div class="exp-split">
           <div class="exp-sticky" data-reveal>
             <p class="eyebrow">THE SUNORAA EXPERIENCE</p>
-            <h2 id="exp-heading">Quietly shaped around slow days.</h2>
+            <h2 id="exp-heading" class="masked-reveal" data-masked-reveal>Quietly shaped around slow days.</h2>
             <p class="exp-intro">
               Every detail at Sunoraa favours calm over spectacle—letting the pine air, natural textures, and pace of the hills lead the stay.
             </p>

@@ -7,7 +7,7 @@ export function OpeningForm(config) {
       <div class="container opening-inner">
         <div class="opening-copy" data-reveal>
           <p class="eyebrow">EARLY ACCESS</p>
-          <h2 id="opening-heading">Be among the first to arrive.</h2>
+          <h2 id="opening-heading" class="masked-reveal" data-masked-reveal>Be among the first to arrive.</h2>
           <p class="opening-lead">
             Join the opening list for first access to Sunoraa updates, previews, and early booking opportunities.
           </p>

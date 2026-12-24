@@ -60,6 +60,74 @@ input {
   outline-offset: 3px;
 }
 
+/* Top scroll-thread hairline & quiet mist veil */
+.scroll-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 600;
+  background: linear-gradient(90deg, var(--bronze), var(--moon-blue));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.mist-veil-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: var(--pine-deep);
+  color: var(--mist-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.mist-veil-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mist-white);
+}
+
+.mist-veil-bar {
+  width: 120px;
+  height: 1px;
+  background: var(--bronze);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Masked word-by-word reveals (never leaves text invisible on fast jumps) */
+.masked-reveal .word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.masked-reveal .word {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-veil-intro {
+    display: none !important;
+  }
+
+  .masked-reveal .word {
+    transform: none !important;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 16px;
@@ -253,6 +321,26 @@ input {
   pointer-events: none;
   transform-origin: center center;
   will-change: transform;
+}
+
+.hero-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-fallback-layers {
+  position: absolute;
+  inset: 0;
+  transition: opacity 420ms ease;
+}
+
+.hero-stage.has-webgl .hero-fallback-layers {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-layer {
@@ -892,6 +980,18 @@ h2 {
   margin: 0;
   font-size: 13px;
   color: var(--mist-grey);
+}
+
+.spatial-frame,
+.topo-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 140ms ease-out;
+}
+
+.topo-stage [data-spatial-shift],
+.spatial-frame [data-spatial-shift] {
+  will-change: transform;
 }
 
 .topo-map {

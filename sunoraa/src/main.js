@@ -1,4 +1,6 @@
 import { SITE_CONFIG, getWhatsAppUrl } from "./config.js";
+import { MountainWorld } from "./world/MountainWorld.js";
+import { initSpatialStages } from "./world/SpatialUI.js";
 import { Hero } from "./components/Hero.js";
 import { IntroSection } from "./components/IntroSection.js";
 import { ImmersiveProperty } from "./components/ImmersiveProperty.js";
@@ -8,6 +10,8 @@ import { ExperienceSection } from "./components/ExperienceSection.js";
 import { LocationSection } from "./components/LocationSection.js";
 import { OpeningForm } from "./components/OpeningForm.js";
 import { Footer } from "./components/Footer.js";
+
+document.documentElement.classList.add("js");
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
@@ -39,9 +43,9 @@ gsap.registerPlugin(ScrollTrigger);
 let lenis = null;
 if (!reducedMotion && typeof Lenis !== "undefined") {
   lenis = new Lenis({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: 0.08,
     smoothWheel: true,
+    wheelMultiplier: 0.92,
   });
 
   lenis.on("scroll", ScrollTrigger.update);
@@ -66,14 +70,21 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-// Header surface shift after hero
+// Header surface shift & top scroll-thread progress
 const header = document.getElementById("siteHeader");
-const syncHeader = () => {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.65);
+const scrollThread = document.getElementById("scrollThread");
+const syncHeaderAndThread = () => {
+  if (header) {
+    header.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.65);
+  }
+  if (scrollThread) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    scrollThread.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
 };
-window.addEventListener("scroll", syncHeader, { passive: true });
-syncHeader();
+window.addEventListener("scroll", syncHeaderAndThread, { passive: true });
+syncHeaderAndThread();
 
 // Mobile nav toggle
 const navToggle = document.getElementById("navToggle");
@@ -92,24 +103,164 @@ if (navToggle && mobileNavDrawer) {
   });
 }
 
-// 3. Layered Hero Parallax (Scroll + Subtle 8-14px Mouse Motion on Desktop)
-if (!reducedMotion) {
-  const heroStage = document.getElementById("heroStage");
-  const heroContent = document.getElementById("heroContent");
-  const heroMist = document.getElementById("heroMist");
-  const layers = [...document.querySelectorAll(".hero-layer[data-depth]")];
+// 3. Quiet Mist Opening Veil
+function initMistVeil() {
+  const veil = document.getElementById("mistVeil");
+  const bar = document.getElementById("mistVeilBar");
+  if (!veil) return Promise.resolve();
 
-  // Scroll choreography for hero transition into mist
-  gsap.to(heroStage, {
-    scale: 1.08,
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
+  if (reducedMotion) {
+    veil.remove();
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out" },
+      onComplete: () => {
+        veil.remove();
+        resolve();
+      },
+    });
+    tl.to(bar, { scaleX: 1, duration: 0.35 })
+      .to(veil, { opacity: 0, yPercent: -4, duration: 0.48, ease: "power2.out" }, "+=0.05");
+  });
+}
+
+// 4. Masked Staggered Word Reveal Helper (accessible aria-label preserved)
+function escapeHTML(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function splitMaskedReveal(element) {
+  if (element.dataset.maskedRevealReady === "true") return;
+  const text = element.textContent.trim();
+  element.setAttribute("aria-label", text);
+  element.innerHTML = text
+    .split(/(\s+)/)
+    .map((part) => {
+      if (!part.trim()) return part;
+      return `<span class="word-mask" aria-hidden="true"><span class="word">${escapeHTML(part)}</span></span>`;
+    })
+    .join("");
+  element.dataset.maskedRevealReady = "true";
+  element.classList.add("is-split");
+}
+
+function initMaskedReveals() {
+  if (reducedMotion) return;
+
+  document.querySelectorAll("[data-masked-reveal]").forEach((element) => {
+    splitMaskedReveal(element);
+    const words = element.querySelectorAll(".word");
+    const isHero = Boolean(element.closest("#hero"));
+
+    if (isHero) {
+      gsap.fromTo(
+        words,
+        { yPercent: 105 },
+        {
+          yPercent: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          stagger: 0.035,
+        }
+      );
+      return;
+    }
+
+    gsap.set(words, { yPercent: 105 });
+    const revealWords = () => {
+      if (element.dataset.revealed === "true") return;
+      element.dataset.revealed = "true";
+      gsap.to(words, {
+        yPercent: 0,
+        duration: 0.72,
+        ease: "power3.out",
+        stagger: 0.03,
+        overwrite: true,
+      });
+    };
+
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      revealWords();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight)) {
+          revealWords();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(element);
+  });
+}
+
+// 5. Real-Time Three.js 3D Mountain & Mist World + Fallback Parallax
+const heroStage = document.getElementById("heroStage");
+const heroContent = document.getElementById("heroContent");
+
+const world = new MountainWorld(heroStage, {
+  reducedMotion,
+  isTouch,
+  farPhotoSrc: SITE_CONFIG.assets.moodMist.src,
+  nearPhotoSrc: SITE_CONFIG.assets.moodForest.src,
+});
+
+if (world.available && heroStage) {
+  heroStage.classList.add("has-webgl");
+}
+
+if (!reducedMotion) {
+  // Deterministic scroll conductor driving the 3D camera journey
+  ScrollTrigger.create({
+    trigger: "#hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true,
+    onUpdate: (self) => {
+      if (world.available) {
+        world.setScrollProgress(self.progress);
+      }
     },
   });
+
+  if (!world.available) {
+    // Fallback layered CSS/DOM parallax if WebGL context is disabled
+    const heroMist = document.getElementById("heroMist");
+    const layers = [...document.querySelectorAll(".hero-layer[data-depth]")];
+    gsap.to(heroStage, {
+      scale: 1.08,
+      ease: "none",
+      scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+    });
+    if (heroMist) {
+      gsap.to(heroMist, {
+        opacity: 0.25,
+        yPercent: -12,
+        ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+      });
+    }
+    layers.forEach((layer) => {
+      const depth = parseFloat(layer.dataset.depth || "0");
+      gsap.to(layer, {
+        yPercent: depth * 22,
+        ease: "none",
+        scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+      });
+    });
+  }
 
   gsap.to(heroContent, {
     y: -56,
@@ -123,81 +274,7 @@ if (!reducedMotion) {
     },
   });
 
-  gsap.to(heroMist, {
-    opacity: 0.25,
-    yPercent: -12,
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-    },
-  });
-
-  // Depth-based vertical parallax per mountain/pine layer
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 1025px)", () => {
-    layers.forEach((layer) => {
-      const depth = parseFloat(layer.dataset.depth || "0");
-      gsap.to(layer, {
-        yPercent: depth * 28,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    // Subtle smoothed mouse parallax (max ~12px on foreground)
-    let tx = 0;
-    let ty = 0;
-    let cx = 0;
-    let cy = 0;
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        tx = (e.clientX / window.innerWidth - 0.5) * 2;
-        ty = (e.clientY / window.innerHeight - 0.5) * 2;
-      },
-      { passive: true }
-    );
-
-    const tickMouse = () => {
-      cx += (tx - cx) * 0.05;
-      cy += (ty - cy) * 0.05;
-      layers.forEach((layer) => {
-        const depth = parseFloat(layer.dataset.depth || "0");
-        const maxPx = 20 * depth; // foreground ~11.6px, far ridges ~1.6px
-        layer.style.marginLeft = `${(-cx * maxPx).toFixed(2)}px`;
-        layer.style.marginTop = `${(-cy * (maxPx * 0.6)).toFixed(2)}px`;
-      });
-      requestAnimationFrame(tickMouse);
-    };
-    if (!isTouch) tickMouse();
-  });
-
-  mm.add("(max-width: 1024px)", () => {
-    layers.forEach((layer) => {
-      const depth = parseFloat(layer.dataset.depth || "0");
-      gsap.to(layer, {
-        yPercent: depth * 14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-  });
-
-  // 4. Intro expanding rule & gentle scroll reveals
+  // 6. Intro expanding rule & gentle scroll reveals
   document.querySelectorAll("[data-reveal-rule]").forEach((rule) => {
     gsap.fromTo(
       rule,
@@ -239,7 +316,7 @@ if (!reducedMotion) {
     );
   });
 
-  // 5. Property image 15% vertical scroll parallax
+  // 7. Property image 15% vertical scroll parallax
   document.querySelectorAll(".property-parallax-img").forEach((img) => {
     gsap.fromTo(
       img,
@@ -257,7 +334,7 @@ if (!reducedMotion) {
     );
   });
 
-  // 6. Topographic contour line animation on scroll
+  // 8. Topographic contour line animation on scroll
   document.querySelectorAll(".contour-line").forEach((path) => {
     const len = path.getTotalLength();
     path.style.strokeDasharray = `${len}`;
@@ -275,18 +352,28 @@ if (!reducedMotion) {
   });
 }
 
-// 7. Interactive Mood Selector
+// 9. Initialize 2.5D spatial tilt stages & choreographed intro sequence
+initSpatialStages({ reducedMotion, isTouch });
+initMistVeil().then(() => {
+  initMaskedReveals();
+  ScrollTrigger.refresh();
+});
+
+// 10. Interactive Mood Selector (desktop hover/click + mobile touch swipe)
 const moodSection = document.getElementById("moods");
 if (moodSection) {
   const moods = JSON.parse(moodSection.dataset.moods || "[]");
   const bgImg = document.getElementById("moodBgImg");
   const tintEl = document.getElementById("moodTint");
   const copyEl = document.getElementById("moodCopy");
-  const tabs = moodSection.querySelectorAll(".mood-tab");
+  const tabs = [...moodSection.querySelectorAll(".mood-tab")];
+  let activeIndex = 0;
 
   const selectMood = (id) => {
-    const mood = moods.find((m) => m.id === id);
-    if (!mood) return;
+    const idx = moods.findIndex((m) => m.id === id);
+    if (idx === -1) return;
+    activeIndex = idx;
+    const mood = moods[idx];
 
     tabs.forEach((t) => {
       const active = t.dataset.moodId === id;
@@ -314,9 +401,29 @@ if (moodSection) {
       tab.addEventListener("mouseenter", () => selectMood(tab.dataset.moodId));
     }
   });
+
+  // Swipe support across the mood stage
+  let touchStartX = 0;
+  moodSection.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0]?.clientX || 0;
+    },
+    { passive: true }
+  );
+  moodSection.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+      if (Math.abs(dx) < 48 || !moods.length) return;
+      const nextIdx = dx < 0 ? (activeIndex + 1) % moods.length : (activeIndex - 1 + moods.length) % moods.length;
+      selectMood(moods[nextIdx].id);
+    },
+    { passive: true }
+  );
 }
 
-// 8. Interactive Room Showcase
+// 11. Interactive Room Showcase
 const roomsSection = document.getElementById("rooms");
 if (roomsSection) {
   const rooms = JSON.parse(roomsSection.dataset.rooms || "[]");
@@ -350,7 +457,7 @@ if (roomsSection) {
   });
 }
 
-// 9. Opening List Form (honest client-side validation + WhatsApp handoff)
+// 12. Opening List Form (client-side validation + configurable WhatsApp handoff)
 const openingForm = document.getElementById("openingForm");
 const openingStatus = document.getElementById("openingStatus");
 openingForm?.addEventListener("submit", (e) => {
@@ -388,7 +495,7 @@ openingForm?.addEventListener("submit", (e) => {
   }
 });
 
-// 10. Footer Privacy note toggle
+// 13. Footer Privacy note toggle
 const privacyToggle = document.getElementById("privacyToggle");
 const privacyNote = document.getElementById("privacy-note");
 privacyToggle?.addEventListener("click", (e) => {

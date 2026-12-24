@@ -16,9 +16,26 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Quiet Mist Opening Veil -->
+  <div class="mist-veil-intro" id="mistVeil" aria-hidden="true">
+    <span class="mist-veil-wordmark">Sunoraa · Mussoorie</span>
+    <span class="mist-veil-bar" id="mistVeilBar"></span>
+  </div>
+
+  <!-- Minimal Top Scroll Progress Hairline -->
+  <div class="scroll-thread" id="scrollThread" aria-hidden="true"></div>
 
   <!-- Minimal Translucent Header -->
   <header class="site-header" id="siteHeader">

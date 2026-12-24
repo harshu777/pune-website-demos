@@ -3,7 +3,7 @@ export function ImmersiveProperty(config) {
   return `
     <section class="section section-stone property-section" aria-label="Property arrival in Mussoorie">
       <div class="container">
-        <figure class="property-frame" data-reveal-mask>
+        <figure class="property-frame spatial-frame" data-reveal-mask data-spatial-stage data-spatial-tilt="1.6">
           <img
             src="${prop.src}"
             alt="${prop.alt}"
@@ -13,7 +13,7 @@ export function ImmersiveProperty(config) {
             loading="lazy"
           />
           <div class="property-scrim"></div>
-          <figcaption class="property-caption">
+          <figcaption class="property-caption" data-spatial-shift="10">
             <span class="property-loc">${config.locationLabel}</span>
             <p class="property-title">A quieter way to arrive.</p>
           </figcaption>
