@@ -1,787 +1,957 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title id="page-title">Business Website Preview</title>
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-<!-- Lucide Icons -->
-<script src="https://unpkg.com/lucide@latest"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pune Website Demos &amp; Custom Builds — Harshal Baviskar</title>
+    <meta
+      name="description"
+      content="Live interactive showcase of 33 custom web experiences across Pune communities, cafes, salons, clinics, couture boutiques, fitness studios, and hospitality."
+    />
+    <meta name="theme-color" content="#0c0e11" />
+    <script>
+      if (/[?&](name|cat|phone|loc)=/i.test(window.location.search)) {
+        window.location.replace('./demo.html' + window.location.search);
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0c0e11;
+        --surface: #14171c;
+        --surface-2: #1b2027;
+        --ink: #f3ede2;
+        --muted: #98a2b3;
+        --amber: #f2b705;
+        --amber-soft: rgba(242, 183, 5, 0.14);
+        --signal: #e44d26;
+        --signal-soft: rgba(228, 77, 38, 0.15);
+        --sage: #31a870;
+        --sage-soft: rgba(49, 168, 112, 0.16);
+        --border: rgba(243, 237, 226, 0.11);
+        --border-strong: rgba(243, 237, 226, 0.22);
+        --font-display: 'Barlow Condensed', 'Impact', 'Arial Narrow', sans-serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      }
 
-<style>
-:root {
-  --primary: #2563eb;
-  --primary-rgb: 37, 99, 235;
-  --accent: #f59e0b;
-  --bg: #090d16;
-  --surface: #111827;
-  --card: #1a2234;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --wa: #25D366;
-  --wa-hover: #20bd5a;
-  --font-main: 'Plus Jakarta Sans', -apple-system, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-}
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: var(--font-main);
-  background-color: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 90px;
-}
+      html {
+        scroll-behavior: smooth;
+      }
 
-/* Concept Bar */
-.concept-bar {
-  background: linear-gradient(90deg, #1e1b4b, #312e81);
-  color: #c7d2fe;
-  font-size: 12px;
-  padding: 8px 16px;
-  text-align: center;
-  border-bottom: 1px solid rgba(199, 210, 254, 0.2);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.concept-bar a {
-  color: #a5b4fc;
-  font-weight: 700;
-  text-decoration: underline;
-}
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
 
-/* Container */
-.container {
-  max-width: 540px;
-  margin: 0 auto;
-  padding: 0 18px;
-}
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-/* Navigation Header */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  backdrop-filter: blur(12px);
-  background: rgba(9, 13, 22, 0.85);
-  border-bottom: 1px solid var(--border);
-  padding: 14px 18px;
-}
-.nav-inner {
-  max-width: 540px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.brand-title {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.badge-verified {
-  background: rgba(34, 197, 94, 0.15);
-  color: #4ade80;
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-.btn-nav-call {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
 
-/* Hero Section */
-.hero {
-  padding: 28px 0 20px;
-  text-align: left;
-}
-.rating-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
-  color: #fcd34d;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 14px;
-}
-.hero h1 {
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-  color: #ffffff;
-}
-.hero p.tagline {
-  font-size: 15px;
-  color: var(--text-muted);
-  margin-bottom: 20px;
-}
-.hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-.pill-feature {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 12px;
-  color: #cbd5e1;
-  padding: 5px 10px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.hero-cta {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.btn-cta-primary {
-  background: var(--wa);
-  color: #032d14;
-  font-weight: 700;
-  font-size: 13px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
-  transition: transform 0.15s, background 0.15s;
-}
-.btn-cta-primary:active {
-  transform: scale(0.98);
-}
-.btn-cta-secondary {
-  background: var(--card);
-  color: #fff;
-  border: 1px solid var(--border);
-  font-weight: 600;
-  font-size: 13px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
+      :focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+      }
 
-/* Category Banners */
-.hero-image-box {
-  margin: 22px 0 28px;
-  border-radius: 14px;
-  overflow: hidden;
-  position: relative;
-  height: 200px;
-  border: 1px solid var(--border);
-}
-.hero-image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.hero-image-box .overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(9, 13, 22, 0.9) 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 14px;
-}
-.overlay-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-}
+      .container {
+        width: min(1220px, 100% - 2rem);
+        margin-inline: auto;
+      }
 
-/* Section Styling */
-.section {
-  padding: 24px 0;
-  border-top: 1px solid var(--border);
-}
-.section-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 4px;
-}
-.section-sub {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
+      /* Header */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(12, 14, 17, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
 
-/* Service / Product Cards Grid */
-.cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.item-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.item-img {
-  height: 110px;
-  width: 100%;
-  object-fit: cover;
-}
-.item-body {
-  padding: 10px 12px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.item-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 3px;
-}
-.item-desc {
-  font-size: 11px;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 8px;
-  flex: 1;
-}
-.item-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.item-price {
-  font-size: 12px;
-  font-weight: 700;
-  color: #38bdf8;
-}
-.item-btn {
-  background: rgba(37, 99, 235, 0.15);
-  color: #60a5fa;
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 5px;
-  text-decoration: none;
-}
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 68px;
+      }
 
-/* Trust / Highlights */
-.trust-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.trust-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 14px;
-  border-radius: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.trust-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 2px;
-}
-.trust-card h4 {
-  font-size: 13px;
-  font-weight: 700;
-  color: #fff;
-}
-.trust-card p {
-  font-size: 11px;
-  color: var(--text-muted);
-}
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.45rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
 
-/* Location Card */
-.loc-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.loc-row {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.loc-icon {
-  color: #f87171;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-.loc-info h4 {
-  font-size: 14px;
-  color: #fff;
-}
-.loc-info p {
-  font-size: 12px;
-  color: var(--text-muted);
-}
+      .brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--sage);
+        box-shadow: 0 0 0 4px var(--sage-soft);
+        flex-shrink: 0;
+      }
 
-/* Harshal Conversion Banner */
-.hire-banner {
-  margin: 32px 0 20px;
-  background: linear-gradient(135deg, #1e1b4b, #0f172a);
-  border: 1px solid #4338ca;
-  border-radius: 14px;
-  padding: 20px 18px;
-  text-align: center;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(67, 56, 202, 0.25);
-}
-.hire-pill {
-  background: #312e81;
-  color: #a5b4fc;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  display: inline-block;
-  margin-bottom: 10px;
-}
-.hire-banner h3 {
-  font-size: 18px;
-  color: #fff;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.hire-banner p {
-  font-size: 13px;
-  color: #cbd5e1;
-  margin-bottom: 16px;
-  line-height: 1.5;
-}
-.btn-hire {
-  background: #6366f1;
-  color: #fff;
-  font-weight: 700;
-  padding: 12px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-}
+      .top-links {
+        display: flex;
+        align-items: center;
+        gap: 1.35rem;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
 
-/* Floating WhatsApp Button */
-.float-wa {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 50;
-  background: var(--wa);
-  color: #042710;
-  font-weight: 700;
-  font-size: 13px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  text-decoration: none;
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: transform 0.15s, background 0.15s;
-}
-.float-wa:hover {
-  background: var(--wa-hover);
-  transform: translateY(-2px);
-}
-</style>
-</head>
-<body>
+      .top-links a:hover {
+        color: var(--ink);
+      }
 
-<!-- Concept Preview Banner -->
-<div class="concept-bar">
-  <span>✨ <b>Concept Demo</b> prepared for <span id="bar-name">Business</span> by <b>Harshal Baviskar</b></span>
-  <a href="https://wa.me/918459461141?text=Hi%20Harshal,%20I%20saw%20the%20website%20preview%20concept" target="_blank" rel="noopener">Want this live? Chat with Harshal &rarr;</a>
-</div>
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.86rem;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.18s ease, border-color 0.18s ease;
+        white-space: nowrap;
+      }
 
-<!-- Navigation -->
-<header>
-  <div class="nav-inner">
-    <div class="brand-title">
-      <span id="nav-brand">Business Name</span>
-      <span class="badge-verified"><i data-lucide="check" style="width:10px;height:10px;"></i> Verified</span>
-    </div>
-    <a href="#" class="btn-nav-call" id="btn-call">
-      <i data-lucide="phone" style="width:12px;height:12px;"></i> Call
-    </a>
-  </div>
-</header>
+      .btn:active {
+        transform: scale(0.98);
+      }
 
-<div class="container">
+      .btn-primary {
+        background: var(--signal);
+        color: #fff;
+      }
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="rating-pill">
-      <span>★ 4.8</span>
-      <span>&bull;</span>
-      <span id="pill-loc">Aundh, Pune</span>
-      <span>&bull;</span>
-      <span>Top Rated on Google</span>
-    </div>
-    <h1 id="hero-title">Exclusive Collections & Studio</h1>
-    <p class="tagline" id="hero-tagline">Serving clients in Aundh with premium quality and friendly service. Tap below to chat with us directly on WhatsApp.</p>
+      .btn-primary:hover {
+        background: #f05a33;
+      }
 
-    <div class="hero-badges" id="hero-badges">
-      <span class="pill-feature"><i data-lucide="map-pin" style="width:12px;height:12px;"></i> <span id="badge-loc">Aundh</span></span>
-      <span class="pill-feature"><i data-lucide="clock" style="width:12px;height:12px;"></i> Open Today 10am – 9pm</span>
-      <span class="pill-feature"><i data-lucide="shield-check" style="width:12px;height:12px;"></i> Verified Local Studio</span>
-    </div>
+      .btn-amber {
+        background: var(--amber);
+        color: #101214;
+      }
 
-    <div class="hero-cta">
-      <a href="#" class="btn-cta-primary" id="btn-hero-wa">
-        <i data-lucide="message-circle" style="width:16px;height:16px;"></i> WhatsApp Us
-      </a>
-      <a href="#" class="btn-cta-secondary" id="btn-hero-maps">
-        <i data-lucide="navigation" style="width:16px;height:16px;"></i> Get Directions
-      </a>
-    </div>
+      .btn-amber:hover {
+        background: #ffd039;
+      }
 
-    <!-- Hero Image Banner -->
-    <div class="hero-image-box">
-      <img id="hero-img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Hero banner">
-      <div class="overlay">
-        <span class="overlay-text" id="overlay-caption">Visit our studio in Aundh, Pune</span>
+      .btn-ghost {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--border-strong);
+        color: var(--ink);
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .btn-sm {
+        min-height: 38px;
+        padding: 0.42rem 0.9rem;
+        font-size: 0.82rem;
+      }
+
+      /* Hero */
+      .hero {
+        padding: 3.4rem 0 3.25rem;
+        background: radial-gradient(circle at 82% 8%, rgba(242, 183, 5, 0.1), transparent 44%),
+          radial-gradient(circle at 10% 80%, rgba(228, 77, 38, 0.1), transparent 50%),
+          var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--amber);
+        margin-bottom: 0.85rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr);
+        gap: 2rem;
+        align-items: end;
+      }
+
+      .hero h1 {
+        margin: 0 0 0.85rem;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(2.8rem, 6vw, 4.7rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .hero-copy {
+        margin: 0 0 1.5rem;
+        color: #d7d0c4;
+        font-size: 1.03rem;
+        max-width: 60ch;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
+      .stats-panel {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+        padding: 1.25rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      .stat-cell {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem;
+      }
+
+      .stat-cell small {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stat-cell strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 2rem;
+        line-height: 1.05;
+        color: var(--amber);
+        margin-top: 0.2rem;
+      }
+
+      /* Section shared */
+      section[id] {
+        scroll-margin-top: 82px;
+      }
+
+      .band {
+        padding: 3.75rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .band-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .band-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.6vw, 2.85rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .band-sub {
+        margin: 0.4rem 0 0;
+        color: var(--muted);
+        max-width: 60ch;
+        font-size: 0.95rem;
+      }
+
+      /* Spotlight Flagships */
+      .spotlight-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.1rem;
+      }
+
+      .spot-card {
+        background: linear-gradient(175deg, var(--surface-2) 0%, var(--surface) 100%);
+        border: 1px solid var(--border-strong);
+        border-radius: 18px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+      }
+
+      .spot-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(242, 183, 5, 0.55);
+      }
+
+      .spot-card.is-new {
+        border-color: rgba(228, 77, 38, 0.55);
+        box-shadow: 0 12px 32px rgba(228, 77, 38, 0.12);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.45rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.71rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .pill-amber {
+        background: var(--amber-soft);
+        color: #ffd54f;
+        border: 1px solid rgba(242, 183, 5, 0.36);
+      }
+
+      .pill-signal {
+        background: var(--signal-soft);
+        color: #ff9c82;
+        border: 1px solid rgba(228, 77, 38, 0.44);
+      }
+
+      .pill-loc {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      .spot-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1.05;
+        text-transform: uppercase;
+      }
+
+      .spot-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #d0c9bd;
+        flex: 1;
+      }
+
+      .spot-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        padding-top: 0.75rem;
+        border-top: 1px dashed var(--border);
+      }
+
+      .slug-code {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+
+      /* Directory Explorer */
+      .controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+        margin-bottom: 1.35rem;
+      }
+
+      .search-box {
+        min-height: 44px;
+        flex: 1 1 280px;
+        max-width: 380px;
+        padding: 0.55rem 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.9rem;
+      }
+
+      .search-box::placeholder {
+        color: var(--muted);
+      }
+
+      .cat-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .cat-btn {
+        min-height: 40px;
+        padding: 0.42rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .cat-btn.is-active {
+        background: var(--amber);
+        color: #101214;
+        border-color: var(--amber);
+      }
+
+      .dir-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      .dir-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1rem 1.05rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        transition: border-color 0.16s ease, background-color 0.16s ease;
+      }
+
+      .dir-card:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+      }
+
+      .dir-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .dir-sub {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--muted);
+        flex: 1;
+      }
+
+      .dir-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.55rem;
+        border-top: 1px solid var(--border);
+      }
+
+      /* Dynamic Parameter Builder */
+      .builder-card {
+        background: linear-gradient(160deg, #181c23 0%, #111419 100%);
+        border: 1px solid var(--border-strong);
+        border-radius: 20px;
+        padding: 1.5rem;
+      }
+
+      .builder-form {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+        gap: 0.75rem;
+        align-items: end;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .field input,
+      .field select {
+        min-height: 44px;
+        padding: 0.5rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        padding: 2.25rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .spotlight-grid,
+        .dir-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .builder-form {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .brand {
+          font-size: 1.05rem;
+          white-space: nowrap;
+        }
+
+        .topbar-inner .btn-sm {
+          padding: 0.4rem 0.72rem;
+          font-size: 0.76rem;
+        }
+
+        .top-links {
+          display: none;
+        }
+
+        .spotlight-grid,
+        .dir-grid,
+        .builder-form {
+          grid-template-columns: 1fr;
+        }
+
+        .search-box {
+          max-width: none;
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>PUNE BUILDS · HARSHAL</span>
+        </a>
+        <nav class="top-links" aria-label="Section links">
+          <a href="#spotlight">Spotlight</a>
+          <a href="#directory">All 33 Sites</a>
+          <a href="#dynamic-builder">Dynamic Preview</a>
+        </nav>
+        <a
+          href="https://wa.me/918459461141?text=Hi%20Harshal%2C%20I%20checked%20your%20Pune%20website%20showcase."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-amber btn-sm"
+        >WhatsApp ↗</a>
       </div>
-    </div>
-  </section>
+    </header>
 
-  <!-- Showcase / Menu / Lookbook Section -->
-  <section class="section">
-    <h2 class="section-title" id="sec-title">Featured Highlights</h2>
-    <p class="section-sub" id="sec-sub">Browse our popular selections and enquire directly on WhatsApp.</p>
-    <div class="cards-grid" id="cards-grid">
-      <!-- Injected by JavaScript based on category -->
-    </div>
-  </section>
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">● 33 DEPLOYED SITES · PUNE LEADS &amp; COMMUNITY BUILDS</span>
+            <h1>Custom Web Experiences Across Pune &amp; Beyond.</h1>
+            <p class="hero-copy">
+              Every project below is live on GitHub Pages — spanning riding clubs, WebGL salons,
+              Himalayan hospitality, neighborhood cafes, couture studios, and dental clinics.
+            </p>
+            <div class="hero-ctas">
+              <a href="./motomitramandal/" class="btn btn-primary">🏍️ Open MOTO मित्र MANDAL</a>
+              <a href="#directory" class="btn btn-ghost">Browse All 33 Sites ↓</a>
+              <a href="#dynamic-builder" class="btn btn-ghost">Test ?name= Engine</a>
+            </div>
+          </div>
 
-  <!-- Why Choose Us -->
-  <section class="section">
-    <h2 class="section-title">Why Customers Love Us</h2>
-    <p class="section-sub">Proudly serving our neighbourhood with care and quality.</p>
-    <div class="trust-grid">
-      <div class="trust-card">
-        <div class="trust-icon"><i data-lucide="star" style="width:16px;height:16px;"></i></div>
-        <h4>Top Google Rating</h4>
-        <p>Over 150+ happy customer reviews and recommendations.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon"><i data-lucide="zap" style="width:16px;height:16px;"></i></div>
-        <h4>Instant WhatsApp Chat</h4>
-        <p>Message us directly for rates, bookings, or queries.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon"><i data-lucide="award" style="width:16px;height:16px;"></i></div>
-        <h4>Quality Guaranteed</h4>
-        <p>Every customer is treated with high personal attention.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon"><i data-lucide="map-pin" style="width:16px;height:16px;"></i></div>
-        <h4>Convenient Location</h4>
-        <p>Easily accessible in <span id="trust-loc">Pune</span> with parking nearby.</p>
-      </div>
-    </div>
-  </section>
+          <aside class="stats-panel" aria-label="Showcase statistics">
+            <div class="stat-cell">
+              <small>Live Projects</small>
+              <strong>33 Sites</strong>
+            </div>
+            <div class="stat-cell">
+              <small>Latest Build</small>
+              <strong>Moto मित्र</strong>
+            </div>
+            <div class="stat-cell">
+              <small>Primary Zones</small>
+              <strong>Aundh · Kothrud</strong>
+            </div>
+            <div class="stat-cell">
+              <small>Avg Uptime</small>
+              <strong>GitHub Pages</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-  <!-- Location & Hours -->
-  <section class="section">
-    <h2 class="section-title">Store & Visit Info</h2>
-    <p class="section-sub">Drop by or schedule your visit today.</p>
-    <div class="loc-card">
-      <div class="loc-row">
-        <i data-lucide="map-pin" class="loc-icon" style="width:18px;height:18px;"></i>
-        <div class="loc-info">
-          <h4 id="loc-name">Business Name</h4>
-          <p id="loc-addr">Main Road, Aundh, Pune, Maharashtra 411067</p>
+      <section id="spotlight" class="band">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <span class="eyebrow">RECENT FLAGSHIP LAUNCHES</span>
+              <h2 class="band-title">Featured Builds</h2>
+              <p class="band-sub">Highlighted interactive experiences with custom UI, WebGL shaders, or tailored local brand systems.</p>
+            </div>
+          </div>
+
+          <div class="spotlight-grid" id="spotlight-grid"></div>
+        </div>
+      </section>
+
+      <section id="directory" class="band">
+        <div class="container">
+          <div class="band-head">
+            <div>
+              <span class="eyebrow">COMPLETE LIVE INDEX · ZERO BROKEN LINKS</span>
+              <h2 class="band-title">All 33 Deployed Projects</h2>
+              <p class="band-sub">Filter by industry category or search by business name and neighborhood.</p>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <input
+              id="dir-search"
+              type="search"
+              class="search-box"
+              placeholder="Search business, locality (Aundh, Kothrud, Bhugaon...), or keyword..."
+              aria-label="Search websites"
+            />
+            <div class="cat-pills" id="cat-pills" role="group" aria-label="Filter projects by category"></div>
+          </div>
+
+          <div class="dir-grid" id="dir-grid"></div>
+        </div>
+      </section>
+
+      <section id="dynamic-builder" class="band">
+        <div class="container">
+          <div class="builder-card">
+            <div class="band-head" style="margin-bottom:1.15rem;">
+              <div>
+                <span class="eyebrow">UNIVERSAL PARAMETER ENGINE · DEMO.HTML</span>
+                <h2 class="band-title" style="font-size:2rem;">Instant Lead Preview Generator</h2>
+                <p class="band-sub">All outreach URLs with <code>?name=...&amp;cat=...</code> resolve seamlessly via the universal mobile demo builder.</p>
+              </div>
+            </div>
+            <form id="preview-builder-form" class="builder-form">
+              <div class="field">
+                <label for="pb-name">Business Name</label>
+                <input id="pb-name" type="text" value="Aundh Roasters Cafe" required />
+              </div>
+              <div class="field">
+                <label for="pb-loc">Locality</label>
+                <input id="pb-loc" type="text" value="Aundh" required />
+              </div>
+              <div class="field">
+                <label for="pb-cat">Category</label>
+                <select id="pb-cat">
+                  <option value="cafe">Cafe / Restaurant</option>
+                  <option value="salon">Salon / Spa</option>
+                  <option value="dental">Dental Clinic</option>
+                  <option value="clinic">Medical Clinic</option>
+                  <option value="boutique">Boutique</option>
+                  <option value="gym">Gym / Fitness</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pb-phone">WhatsApp (Optional)</label>
+                <input id="pb-phone" type="tel" value="918459461141" />
+              </div>
+              <button type="submit" class="btn btn-amber">Launch Preview ↗</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>Built &amp; maintained by Harshal Baviskar · Direct outreach URLs (<code>?name=...</code>) preserved at <code>/demo.html</code>.</span>
+        <div style="display:flex;gap:1.1rem;">
+          <a href="https://www.harshal.cloud/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+          <a href="https://github.com/harshu777/pune-website-demos" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </div>
-      <div class="loc-row">
-        <i data-lucide="clock" class="loc-icon" style="color:#38bdf8;width:18px;height:18px;"></i>
-        <div class="loc-info">
-          <h4>Working Hours</h4>
-          <p>Mon – Sun: 10:00 AM – 9:00 PM</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </footer>
 
-  <!-- Harshal Baviskar Pitch / Launch Banner -->
-  <div class="hire-banner">
-    <span class="hire-pill">✨ READY FOR YOUR BUSINESS</span>
-    <h3>Love this layout for <span id="hire-biz">Your Business</span>?</h3>
-    <p>We can launch this as your <b>official website (.com / .in)</b> with Google Maps SEO, WhatsApp booking button, and high-speed hosting in just <b>48 hours for ₹5,999</b>.</p>
-    <a href="#" class="btn-hire" id="btn-hire-wa" target="_blank" rel="noopener">
-      <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Chat with Harshal to Launch This
-    </a>
-  </div>
+    <script>
+      const PROJECTS = [
+        // Featured / Community / Hospitality / Salons / Dental Flagships
+        {
+          slug: 'motomitramandal',
+          title: 'MOTO मित्र MANDAL',
+          cat: 'community',
+          catLabel: 'Community & Hospitality',
+          loc: 'Pune · Sahyadri',
+          featured: true,
+          badge: 'New Launch',
+          desc: 'Interactive Sunday roadbook & elevation curve, 3-gate Wakad/Kothrud pickup selector, 20-bike pack tracker, .ics export & live RSVP drawer.',
+        },
+        {
+          slug: 'sunoraa',
+          title: 'Sunoraa Luxury Hotel & Spa',
+          cat: 'community',
+          catLabel: 'Community & Hospitality',
+          loc: 'Mussoorie',
+          featured: true,
+          badge: 'WebGL 3D Mist',
+          desc: 'Three.js WebGL Himalayan mountain & volumetric FBM mist camera world, masked staggered reveals, 4-mood selector & topographic map.',
+        },
+        {
+          slug: 'wiseunisexsalon',
+          title: 'Wise Unisex Salon',
+          cat: 'salon',
+          catLabel: 'Salons & Fitness',
+          loc: 'Kothrud',
+          featured: true,
+          badge: '4.9★ · 792 Reviews',
+          desc: '22 flowing 3D silk hair strands in hero WebGL, GSAP horizontal lookbook, cursor-following service preview & reservation drawer.',
+        },
+        {
+          slug: 'venussalon',
+          title: 'Venus Hair & Beauty Salon',
+          cat: 'salon',
+          catLabel: 'Salons & Fitness',
+          loc: 'Bhugaon',
+          featured: true,
+          badge: 'Storefront Match',
+          desc: 'Crimson signboard brand palette, real storefront photo, filterable 8-service grid, 12-item menu & WhatsApp booking builder.',
+        },
+        {
+          slug: 'drgentle',
+          title: 'Dr. Gentle Dental Clinic',
+          cat: 'clinic',
+          catLabel: 'Clinics & Dental',
+          loc: 'Bhukum',
+          featured: true,
+          badge: '17 Specialists',
+          desc: 'Clinical care hub for Dr. Shweta Bobhate featuring treatment switcher, consulting specialist index & landmark navigation.',
+        },
+        {
+          slug: 'cafegusto',
+          title: 'Cafe Gusto Dining & Bistro',
+          cat: 'cafe',
+          catLabel: 'Cafes & Bistro',
+          loc: 'Aundh',
+          featured: true,
+          badge: 'Flagship Bistro',
+          desc: 'Venue photography, category menu filters, verified 4.7★ diner reviews & interactive WhatsApp table reservation builder.',
+        },
+        // Salons & Fitness
+        { slug: 'manojsurve', title: 'Fitness Guru Manoj Surve', cat: 'salon', catLabel: 'Salons & Fitness', loc: 'Kothrud', desc: 'Stealth obsidian & athletic gold 1-on-1 training studio (1,127 Google reviews, 5.0★) with comparison matrix & booking widget.' },
+        // Cafes & Bistro
+        { slug: 'bamboos', title: 'Bamboos Bistro', cat: 'cafe', catLabel: 'Cafes & Bistro', loc: 'Sanewadi, Aundh', desc: 'Bamboo-themed cafe featuring wood-fired pizzas, dimsums & sizzlers.' },
+        { slug: 'brewingbistro', title: 'Brewing Bistro', cat: 'cafe', catLabel: 'Cafes & Bistro', loc: 'Aundh–Baner', desc: 'Retro European cafe showcasing specialty espresso, Neapolitan pizzas & sourdough paninis.' },
+        { slug: 'honeycomb', title: 'Honeycomb — Dessert & Coffee', cat: 'cafe', catLabel: 'Cafes & Bistro', loc: 'Seasons Rd, Aundh', desc: 'Micro-patisserie spotlighting Ice Cream Burgers, Croiss’N’Brew & Biscoff waffles.' },
+        { slug: 'oldskool', title: 'Café Old Skool', cat: 'cafe', catLabel: 'Cafes & Bistro', loc: 'ITI Rd, Aundh', desc: 'Collegiate retro diner opposite Gold’s Gym with signature Eiskafee & smashed burgers.' },
+        { slug: 'sbdurga', title: 'S.B. Durga’s Cafe House', cat: 'cafe', catLabel: 'Cafes & Bistro', loc: 'Anand Park, Aundh', desc: 'Iconic neighbourhood institution known for thick cold coffee, masala dosa & pav bhaji.' },
+        // Boutiques & Couture (9)
+        { slug: 'banthia', title: "Banthia's Siddharth Collection", cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Aundh Gaon', desc: 'Luxury ethnic wear & bridal couture storefront for Aundh’s flagship boutique.' },
+        { slug: 'cocoons', title: 'Cocoons Fashions', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'DP Rd, Aundh', desc: 'Custom kids & family designer boutique matching Cocoons’ signature colorful palette.' },
+        { slug: 'dhaaga', title: 'Dhaaga The Blouse Hub', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Aundh', desc: 'Designer blouses & bespoke bridal tailoring showcase.' },
+        { slug: 'dressy', title: 'Dressy Boutique', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Parihar Chowk, Aundh', desc: 'Haute couture & custom fitting boutique.' },
+        { slug: 'enrich', title: 'Enrich Boutique', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Kumar Classic, Aundh', desc: 'Contemporary Western, Indo-Western apparel & handcrafted juttis.' },
+        { slug: 'libas', title: 'Libas Boutique', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'ITI Rd, Aundh', desc: 'Bespoke designing and master stitching studio.' },
+        { slug: 'pahenava', title: 'Pahenava Boutique', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Seasons Square, Aundh', desc: 'Designer ethnic wear and curated tailored sets.' },
+        { slug: 'pinksand', title: 'Pink Sand Designer Boutique', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Aundh', desc: 'Contemporary Western silhouettes & festive couture.' },
+        { slug: 'seeri', title: 'SEERI by Poonam Gurav', cat: 'boutique', catLabel: 'Boutiques & Couture', loc: 'Aundh', desc: 'Bespoke bridal & couture story studio.' },
+        // Clinics & Dental (11 more)
+        { slug: 'alloveda', title: 'Alloveda Clinic', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Seasons Rd, Aundh', desc: 'Integrative allopathy and classical Ayurveda care centre.' },
+        { slug: 'ashwin', title: 'Ashwin Clinic', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'DP Rd, Aundh', desc: 'Pediatric care and family health clinic.' },
+        { slug: 'ayurvedaclinic', title: 'Ayurveda Clinic', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'DP Rd, Aundh', desc: 'Authentic classical Ayurveda & Panchakarma therapy portal.' },
+        { slug: 'dentalserenity', title: 'Dental Serenity', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Lotus Riddhi, Aundh', desc: 'Multispeciality dental clinic led by Dr. Kajal Gosavi.' },
+        { slug: 'drkalpana', title: "Dr. Kalpana's Dental Clinic", cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Aundh Gaon', desc: 'Family dentistry and painless root canal care.' },
+        { slug: 'drsayalee', title: "Khelkar's Dent O Spa", cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Seasons Rd, Aundh', desc: 'MDS Prosthodontist & restorative dentistry studio.' },
+        { slug: 'drshah', title: "Dr. Shah's Clinic & Wellness", cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Aundh', desc: 'Integrated wellness, spa, and Panchakarma care.' },
+        { slug: 'drsurvashe', title: "Dr. Survashe's Micro-Dentistry", cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Aundh', desc: 'Advanced microscopic dentistry and implant centre.' },
+        { slug: 'myradental', title: 'MYRA Dental Clinic', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Esthetiq Curve, Aundh', desc: 'Laser dentistry and digital smile designing.' },
+        { slug: 'whitefielddental', title: 'Whitefield Dental Lounge', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'Seasons Square, Aundh', desc: 'Cosmetic dentistry and full-arch dental implants.' },
+        { slug: 'yoursugarclinic', title: 'Your Sugar Clinic', cat: 'clinic', catLabel: 'Clinics & Dental', loc: 'ITI Rd, Aundh', desc: 'Diabetes & metabolic care clinic by Dr. Vaishali Kasare (MSc UK).' },
+        // Real Estate (1)
+        { slug: 'scanreality', title: 'Scan Reality Pvt. Ltd.', cat: 'realestate', catLabel: 'Real Estate', loc: 'Balewadi & Baner', desc: 'Residential & commercial property advisory across West Pune.' },
+      ];
 
-</div>
+      let activeCategory = 'all';
+      let searchTerm = '';
 
-<!-- Floating Action Button -->
-<a href="#" class="float-wa" id="btn-float-wa">
-  <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
-  <span>Chat on WhatsApp</span>
-</a>
+      function renderSpotlight() {
+        const container = document.getElementById('spotlight-grid');
+        const featured = PROJECTS.filter((p) => p.featured);
+        container.innerHTML = featured
+          .map(
+            (p, idx) => `
+          <article class="spot-card ${idx === 0 ? 'is-new' : ''}">
+            <div class="pill-row">
+              <span class="pill ${idx === 0 ? 'pill-signal' : 'pill-amber'}">${p.badge}</span>
+              <span class="pill pill-loc">${p.loc}</span>
+            </div>
+            <h3 class="spot-title">${p.title}</h3>
+            <p class="spot-desc">${p.desc}</p>
+            <div class="spot-foot">
+              <span class="slug-code">/${p.slug}/</span>
+              <a href="./${p.slug}/" class="btn ${idx === 0 ? 'btn-primary' : 'btn-ghost'} btn-sm">Open Site ↗</a>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
 
-<script>
-// Category Specific Mock Data Engine
-const NICHE_DATA = {
-  boutique: {
-    heroTitle: "Designer Ethnic, Bridal & Festive Wear",
-    heroTagline: "Explore handpicked bridal lehengas, festive sarees, and customized boutique designer wear in {loc}.",
-    heroImg: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80",
-    caption: "Latest Designer Collection in {loc}",
-    secTitle: "Featured Collections",
-    secSub: "Browse top styles & send a screenshot on WhatsApp for rates and sizing.",
-    items: [
-      { title: "Bridal Lehengas", desc: "Intricate zardozi & silk bridal wear crafted for your big day.", price: "Custom Order", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=80" },
-      { title: "Designer Sarees", desc: "Pure silk, organza, and festive party-wear sarees.", price: "From ₹3,500", img: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=400&q=80" },
-      { title: "Kurti & Co-ord Sets", desc: "Contemporary everyday ethnic outfits and casual wear.", price: "From ₹1,800", img: "https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=400&q=80" },
-      { title: "Custom Tailoring", desc: "Perfect blouse stitching, fitting, and personal design consultation.", price: "Enquire", img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80" }
-    ]
-  },
-  clinic: {
-    heroTitle: "Comprehensive Medical Care & Consultations",
-    heroTagline: "Trusted healthcare and consultations for families in {loc}. Book your appointment directly on WhatsApp.",
-    heroImg: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80",
-    caption: "Safe, Sanitized & Modern Healthcare in {loc}",
-    secTitle: "Our Services & Treatments",
-    secSub: "Qualified specialists dedicated to patient well-being.",
-    items: [
-      { title: "Doctor Consultation", desc: "Personalized medical diagnosis and health management.", price: "OPD Available", img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=80" },
-      { title: "Preventive Health Checkup", desc: "Full routine diagnostics, blood pressure, and sugar tests.", price: "Comprehensive", img: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?w=400&q=80" },
-      { title: "Pediatric & Family Care", desc: "Child health, vaccinations, and seasonal infection care.", price: "Daily OPD", img: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=400&q=80" },
-      { title: "Emergency & Chronic Care", desc: "BP, Diabetes, and long-term health consultations.", price: "Walk-ins Welcome", img: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&q=80" }
-    ]
-  },
-  "dental clinic": {
-    heroTitle: "Advanced Dental Care & Smile Studio",
-    heroTagline: "Painless root canals, dental implants, teeth whitening, and general dental health in {loc}.",
-    heroImg: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80",
-    caption: "State-of-the-Art Dental Clinic in {loc}",
-    secTitle: "Dental Treatments",
-    secSub: "Gentle, modern dentistry for kids and adults.",
-    items: [
-      { title: "Teeth Cleaning & Polishing", desc: "Remove plaque, tartar, and coffee stains for a brighter smile.", price: "From ₹800", img: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&q=80" },
-      { title: "Root Canal Treatment (RCT)", desc: "Microscope-guided painless single-sitting root canals.", price: "Painless RCT", img: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=80" },
-      { title: "Invisalign & Braces", desc: "Straighten crooked teeth with invisible aligners or metallic braces.", price: "Free Consult", img: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&q=80" },
-      { title: "Dental Implants & Crowns", desc: "Permanent tooth replacement with natural ceramic crowns.", price: "Long-lasting", img: "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?w=400&q=80" }
-    ]
-  },
-  cafe: {
-    heroTitle: "Artisanal Coffee & Fresh Gourmet Bites",
-    heroTagline: "Your favorite cozy hangout in {loc}. Browse our digital menu and order direct without third-party commissions.",
-    heroImg: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80",
-    caption: "Cozy Ambiance & Work-Friendly Vibes in {loc}",
-    secTitle: "Our Signature Menu",
-    secSub: "Handcrafted coffee, crispy snacks, and fresh desserts.",
-    items: [
-      { title: "Specialty Espresso & Latte", desc: "100% Arabica beans freshly roasted and brewed with creamy milk.", price: "From ₹140", img: "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&q=80" },
-      { title: "Wood-Fired Pizza & Paninis", desc: "Fresh mozzarella, artisanal sourdough, and gourmet toppings.", price: "From ₹280", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" },
-      { title: "Loaded Burgers & Fries", desc: "Crispy patties, house secret sauce, and golden french fries.", price: "From ₹190", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" },
-      { title: "Desserts & Shakes", desc: "Warm chocolate brownies, cheesecakes, and thick milkshakes.", price: "From ₹160", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" }
-    ]
-  },
-  restaurant: {
-    heroTitle: "Authentic Flavors & Dine-In Experience",
-    heroTagline: "Delicious local and multi-cuisine dining in {loc}. Reserve tables or place takeaway orders on WhatsApp.",
-    heroImg: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
-    caption: "Fine Family Dining & Celebrations in {loc}",
-    secTitle: "Chef's Specials",
-    secSub: "Prepared fresh with authentic spices and recipes.",
-    items: [
-      { title: "Signature Biryanis", desc: "Fragrant basmati rice cooked dum-style with rich spices.", price: "From ₹299", img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" },
-      { title: "North Indian Curries", desc: "Butter Paneer, Dal Makhani, and tandoori garlic naans.", price: "From ₹240", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80" },
-      { title: "Tandoor & Kebab Starters", desc: "Smoky paneer tikka, chicken kebabs, and mint chutney.", price: "From ₹220", img: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=400&q=80" },
-      { title: "Family Platters", desc: "Generous combos perfect for family dinners and party celebrations.", price: "From ₹650", img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" }
-    ]
-  },
-  salon: {
-    heroTitle: "Premium Hair, Skin & Bridal Salon",
-    heroTagline: "Look your absolute best with expert styling and rejuvenating treatments in {loc}. Book your slot via WhatsApp.",
-    heroImg: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80",
-    caption: "Modern Salon Studio in {loc}",
-    secTitle: "Our Services & Packages",
-    secSub: "Transparent rates. No hidden costs.",
-    items: [
-      { title: "Hair Styling & Color", desc: "Trendy haircuts, balayage, keratin, and botox hair treatments.", price: "From ₹500", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80" },
-      { title: "Hydra & Glow Facials", desc: "Deep pore cleansing, fruit facials, and anti-aging treatments.", price: "From ₹1,200", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80" },
-      { title: "Bridal & Party Makeup", desc: "HD airbrush makeup, saree draping, and hairstyle for your special day.", price: "Packages Available", img: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=80" },
-      { title: "Mani-Pedi & Nails", desc: "Gel extensions, nail art, and relaxing foot spa therapies.", price: "From ₹800", img: "https://images.unsplash.com/photo-1519014816548-bf785179c836?w=400&q=80" }
-    ]
-  },
-  gym: {
-    heroTitle: "State-of-the-Art Fitness & Strength Gym",
-    heroTagline: "Crush your health goals with modern gym equipment, certified trainers, and CrossFit in {loc}.",
-    heroImg: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
-    caption: "Premium Workout Space in {loc}",
-    secTitle: "Membership & Training",
-    secSub: "Flexible plans with free workout trials.",
-    items: [
-      { title: "Strength & Weight Area", desc: "Olympic barbells, dumbbell racks up to 50kg, and power cages.", price: "All Access", img: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=400&q=80" },
-      { title: "Cardio & HIIT Zone", desc: "Commercial treadmills, spin bikes, rowers, and functional turf.", price: "Included", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" },
-      { title: "Personal Training", desc: "1-on-1 coaching, tailored diet plans, and body transformation tracking.", price: "Custom Plans", img: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" },
-      { title: "1-Day Free Trial Pass", desc: "Try our gym for free before committing to any membership.", price: "FREE PASS", img: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&q=80" }
-    ]
-  },
-  default: {
-    heroTitle: "Professional Local Services & Consultation",
-    heroTagline: "Trusted local business in {loc} providing top-tier service. Contact us on WhatsApp for fast inquiries.",
-    heroImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    caption: "Reliable Quality & Service in {loc}",
-    secTitle: "Our Core Services",
-    secSub: "Quality service built on local trust and customer satisfaction.",
-    items: [
-      { title: "Service Consultation", desc: "Direct consultation and expert guidance tailored to your needs.", price: "Fast Response", img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&q=80" },
-      { title: "Custom Solutions", desc: "High standard execution customized for individual customer requests.", price: "Enquire", img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=400&q=80" },
-      { title: "Quality Guarantee", desc: "Transparent quotes, friendly support, and complete peace of mind.", price: "Verified", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&q=80" },
-      { title: "Customer Support", desc: "Chat with our support team on WhatsApp for fast updates.", price: "Direct WhatsApp", img: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?w=400&q=80" }
-    ]
-  }
-};
+      function renderCategoryPills() {
+        const cats = [
+          ['all', 'All'],
+          ['community', 'Community & Hospitality'],
+          ['salon', 'Salons & Fitness'],
+          ['cafe', 'Cafes & Bistro'],
+          ['boutique', 'Boutiques'],
+          ['clinic', 'Clinics & Dental'],
+          ['realestate', 'Real Estate'],
+        ];
+        const wrap = document.getElementById('cat-pills');
+        wrap.innerHTML = cats
+          .map(([id, label]) => {
+            const count = id === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.cat === id).length;
+            return `<button type="button" class="cat-btn ${activeCategory === id ? 'is-active' : ''}" data-cat="${id}">${label} (${count})</button>`;
+          })
+          .join('');
 
-// URL Parameter Parser
-function getQueryParams() {
-  const params = new URLSearchParams(window.location.search);
-  const name = params.get('name') || "Banthia's Siddharth Collection";
-  const catRaw = (params.get('cat') || "boutique").toLowerCase();
-  const loc = params.get('loc') || "Aundh";
-  const phone = params.get('phone') || "919420132081";
-  return { name, catRaw, loc, phone };
-}
+        wrap.querySelectorAll('[data-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat');
+            renderCategoryPills();
+            renderDirectory();
+          });
+        });
+      }
 
-function initPage() {
-  const { name, catRaw, loc, phone } = getQueryParams();
+      function renderDirectory() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = PROJECTS.filter((p) => {
+          const matchCat = activeCategory === 'all' || p.cat === activeCategory;
+          const matchText =
+            !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.loc.toLowerCase().includes(q) ||
+            p.slug.toLowerCase().includes(q) ||
+            p.catLabel.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
 
-  // Pick niche data
-  let key = 'default';
-  for (const k in NICHE_DATA) {
-    if (catRaw.includes(k)) {
-      key = k;
-      break;
-    }
-  }
-  const niche = NICHE_DATA[key];
+        const grid = document.getElementById('dir-grid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="dir-card" style="grid-column:1/-1;"><strong>No matching sites for "${searchTerm.replace(/[<>&"]/g, '')}"</strong><p class="dir-sub">Try clearing the filter or search for Aundh, Kothrud, Bhugaon, Tamhini, or Cafe.</p></div>`;
+          return;
+        }
 
-  // Document title
-  document.title = `${name} — ${loc}, Pune | Official Mobile Website`;
-  document.getElementById('page-title').textContent = `${name} | ${loc}`;
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+          <article class="dir-card">
+            <div class="pill-row">
+              <span class="pill pill-amber">${p.catLabel}</span>
+              <span class="pill pill-loc">${p.loc}</span>
+            </div>
+            <h3 class="dir-title">${p.title}</h3>
+            <p class="dir-sub">${p.desc}</p>
+            <div class="dir-foot">
+              <span class="slug-code">/${p.slug}/</span>
+              <a href="./${p.slug}/" class="btn btn-ghost btn-sm">Open ↗</a>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
 
-  // Banner & Nav
-  document.getElementById('bar-name').textContent = name;
-  document.getElementById('nav-brand').textContent = name;
-  document.getElementById('pill-loc').textContent = `${loc}, Pune`;
-  document.getElementById('badge-loc').textContent = loc;
-  document.getElementById('trust-loc').textContent = loc;
-  document.getElementById('loc-name').textContent = name;
-  document.getElementById('loc-addr').textContent = `Shop in ${loc}, Pune, Maharashtra`;
-  document.getElementById('hire-biz').textContent = name;
+      document.getElementById('dir-search').addEventListener('input', (e) => {
+        searchTerm = e.target.value;
+        renderDirectory();
+      });
 
-  // Hero Section
-  document.getElementById('hero-title').textContent = niche.heroTitle.replace('{loc}', loc);
-  document.getElementById('hero-tagline').textContent = niche.heroTagline.replace('{loc}', loc);
-  document.getElementById('hero-img').src = niche.heroImg;
-  document.getElementById('overlay-caption').textContent = niche.caption.replace('{loc}', loc);
+      document.getElementById('preview-builder-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pb-name').value.trim();
+        const loc = document.getElementById('pb-loc').value.trim();
+        const cat = document.getElementById('pb-cat').value;
+        const phone = document.getElementById('pb-phone').value.replace(/\D+/g, '') || '918459461141';
+        const qs = new URLSearchParams({ name, loc, cat, phone });
+        window.location.href = `./demo.html?${qs.toString()}`;
+      });
 
-  // Section titles
-  document.getElementById('sec-title').textContent = niche.secTitle;
-  document.getElementById('sec-sub').textContent = niche.secSub;
-
-  // Populate Items Grid
-  const grid = document.getElementById('cards-grid');
-  grid.innerHTML = '';
-  niche.items.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'item-card';
-    card.innerHTML = `
-      <img src="${item.img}" alt="${item.title}" class="item-img" loading="lazy">
-      <div class="item-body">
-        <div class="item-title">${item.title}</div>
-        <div class="item-desc">${item.desc}</div>
-        <div class="item-footer">
-          <span class="item-price">${item.price}</span>
-          <a href="https://wa.me/${phone}?text=${encodeURIComponent(`Hi ${name}, I saw ${item.title} on your website and would like to enquire.`)}" class="item-btn" target="_blank" rel="noopener">Enquire</a>
-        </div>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-
-  // Wire WhatsApp & Phone Links (Targeting client's own phone)
-  const waMsg = encodeURIComponent(`Hi ${name}, I saw your website and would like to get in touch!`);
-  const waLink = `https://wa.me/${phone}?text=${waMsg}`;
-
-  document.getElementById('btn-call').href = `tel:+${phone}`;
-  document.getElementById('btn-hero-wa').href = waLink;
-  document.getElementById('btn-float-wa').href = waLink;
-  document.getElementById('btn-hero-maps').href = `https://maps.google.com/?q=${encodeURIComponent(name + ' ' + loc + ' Pune')}`;
-
-  // Harshal Pitch Link (Targeting Harshal's WhatsApp: 918459461141)
-  const harshalPitch = encodeURIComponent(`Hi Harshal, I saw the concept website preview you made for ${name} in ${loc}. Let's talk about launching our official website.`);
-  document.getElementById('btn-hire-wa').href = `https://wa.me/918459461141?text=${harshalPitch}`;
-
-  // Refresh Lucide icons
-  lucide.createIcons();
-}
-
-window.addEventListener('DOMContentLoaded', initPage);
-</script>
-</body>
+      renderSpotlight();
+      renderCategoryPills();
+      renderDirectory();
+    </script>
+  </body>
 </html>
